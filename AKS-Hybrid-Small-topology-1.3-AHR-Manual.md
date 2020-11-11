@@ -87,7 +87,7 @@ cd $HYBRID_HOME
 
 ?. Clone ahr git repository
 ```
-git clone https://github.com/yuriylesyuk/ahr.git
+git clone https://github.com/apigee/ahr.git
 ```
 ?. Define AHR_HOME variable and add bin directory to the PATH
 ```
@@ -115,7 +115,7 @@ cp $AHR_HOME/examples/hybrid-sz-s-1.3.sh $HYBRID_ENV
 vi $HYBRID_ENV
 ```
 Observe: 
-* sourced [ahr-lib.sh](https://github.com/yuriylesyuk/ahr/blob/master/bin/ahr-lib.sh) file that contains useful functions like token() and is required to correctly generate names of the asm and apigectl distributives;
+* sourced [ahr-lib.sh](https://github.com/apigee/ahr/blob/master/bin/ahr-lib.sh) file that contains useful functions like token() and is required to correctly generate names of the asm and apigectl distributives;
 
 * we control versions of cert-manager, asm, Kubernetes and Apigee hybrid here;
 

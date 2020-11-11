@@ -13,7 +13,7 @@ cd ~/apigee-hybrid
 ```
 ?. Clone this repository.
 ```
-git clone https://github.com/yuriylesyuk/ahr.git
+git clone https://github.com/apigee/ahr.git
 ```
 ?. Define AHR_HOME and add bin directory to your path
 

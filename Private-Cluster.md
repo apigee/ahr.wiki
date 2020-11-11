@@ -71,7 +71,7 @@ mkdir ~/apigee-hybrid
 ?. Clone ahr tool
 ```
 cd ~/apigee-hybrid
-git clone https://github.com/yuriylesyuk/ahr
+git clone https://github.com/apigee/ahr
 ```
 
 ?. Configure AHR_HOME and PATH variables, ahr autocompletion

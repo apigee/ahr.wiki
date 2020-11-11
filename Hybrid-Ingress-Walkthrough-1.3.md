@@ -671,7 +671,7 @@ export RUNTIME_SSL_CERT_DEMO=$HYBRID_HOME/server-demo6-chain.pem
 ?.
 ```
 [clone command from the 
-https://github.com/yuriylesyuk/ahr/wiki/Hybrid-mTLS-Ingress
+https://github.com/apigee/ahr/wiki/Hybrid-mTLS-Ingress
 
 Create Certificate Authority home directory
 Provide CA default configuration

@@ -7,7 +7,7 @@ cd ~
 
 ?. Clone ahr git repository
 ```
-git clone https://github.com/yuriylesyuk/ahr.git
+git clone https://github.com/apigee/ahr.git
 ```
 ?. Define AHR_HOME variable and add bin directory to the PATH
 ```

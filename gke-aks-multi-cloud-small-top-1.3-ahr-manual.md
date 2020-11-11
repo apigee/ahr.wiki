@@ -617,7 +617,7 @@ EOF
 ?. Clone AHR repo
 ```
 cd $HYBRID_HOME
-git clone https://github.com/yuriylesyuk/ahr.git
+git clone https://github.com/apigee/ahr.git
 
 
 export AHR_HOME=$HYBRID_HOME/ahr

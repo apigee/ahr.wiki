@@ -2,7 +2,7 @@
 
 1. Get ahr sources and set up AHR_HOME and PATH for ahr bin/ directory
 ```
-git clone https://github.com/yuriylesyuk/ahr.git
+git clone https://github.com/apigee/ahr.git
 
 export AHR_HOME=$PWD/ahr
 export PATH=$AHR_HOME/bin:$PATH

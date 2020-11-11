@@ -46,7 +46,7 @@ TODO: [ ] those are generic ahr usage instructions. move to a separate page.
 ```
 mkdir -p ~/apigee-hybrid
 cd ~/apigee-hybrid
-git clone https://github.com/yuriylesyuk/ahr
+git clone https://github.com/apigee/ahr
 
 export AHR_HOME=~/apigee-hybrid/ahr
 ```
