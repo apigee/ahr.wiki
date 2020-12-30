@@ -10,7 +10,7 @@ More complex problems require usage of a [Debug logging](https://cloud.google.co
 
 The most complex problems call for usage of tcpdump. For Apigee hybrid, the scenario is complicated by the fact that apigee-runtime container runs as an apigee:apigee user. Good for your security, not so for tcpdump, which require root's permissions. 
 
-The following walkthrough is based on an article by Brian O'Connell [How to get tcpdump for containers inside Kubernetes pods](https://community.pivotal.io/s/article/How-to-get-tcpdump-for-containers-inside-Kubernetes-pods?language=en_US).
+The following walkthrough uses Brian O'Connell's tip to find a Kubernetes container's interface at a cluster node [How to get tcpdump for containers inside Kubernetes pods](https://community.pivotal.io/s/article/How-to-get-tcpdump-for-containers-inside-Kubernetes-pods?language=en_US).
 
 **Problem:** A backend server required a Host header setup, because DNS is not configured, we have an IP address-based URL. 
 
