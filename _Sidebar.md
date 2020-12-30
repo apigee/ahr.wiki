@@ -20,6 +20,9 @@
   * [Anthos On-Prem Apigee Hybrid 1.3 | AHR Manual](Anthos-On-Prem-Apigee-Hybrid-1.3-AHR-Manual)
   * [Anthos On-Prem Apigee Hybrid 1.2 'Hard Way'](Anthos-On-Prem-Apigee-Hybrid-Hard-Way-1.2)
 ---
+
+  * [TADA: Apigee Hybrid Container Traffic Analysis with tcpdump for Target Requests](tada-apigee-hybrid-tcpdump)
+---
   * [Hybrid Ingress Walkthrough 1.3](Hybrid-Ingress-Walkthrough-1.3)
   * [List of Components for Air-gapped Deployments](List-of-Components-for-Air-gapped-Deployments)
 
