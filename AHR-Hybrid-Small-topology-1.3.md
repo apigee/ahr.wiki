@@ -77,14 +77,17 @@ ahr-verify-ctl api-check
 gcloud compute addresses create runtime-ip --region $REGION
 ```
 
-?. Edit the $HYBRID_ENV file to substitute value of the RUNTIME_IP variable to the IP address for Istio Ingress Gateway.
 
-> NOTE: For this walkthrough, and the name of the ip address runtime-ip, you can use this gcloud command:
+?. Fetch the ip address of the `runtime-ip` address
 ```
 export RUNTIME_IP=$(gcloud compute addresses describe runtime-ip --region $REGION --format='value(address)')
 ```
 
+?. Edit the $HYBRID_ENV file to substitute value of the RUNTIME_IP variable to the IP address for Istio Ingress Gateway.
 
+```
+sed -i -E "s/^(export RUNTIME_IP=).*/\1$RUNTIME_IP/g" $HYBRID_ENV
+```
 ## Source Environment Variables that comprise Hybrid configuration
 ```
 source $HYBRID_ENV
