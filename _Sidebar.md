@@ -10,8 +10,8 @@
   * [Templating](ahr-user-guide#templating)
 
 ### Scenarios
+  * [GKE Hybrid Small Topology 1.4 | AHR Manual](AHR-Hybrid-Small-topology-1.4)
   * [GKE Hybrid Small Topology 1.3 | AHR Profile](AHR-Hybrid-Small-topology-1.3-Profile)
-  * [GKE Hybrid Small Topology 1.3 | AHR Manual](AHR-Hybrid-Small-topology-1.3)
 
   * [GKE/AKS Multi-cloud Small Topology 1.3 | AHR Manual](gke-aks-multi-cloud-small-top-1.3-ahr-manual)
 
@@ -27,9 +27,11 @@
   * [List of Components for Air-gapped Deployments](List-of-Components-for-Air-gapped-Deployments)
 
 ### Archive
-  * [Single-Zone Cluster, Small footprint](Single-Zone-Cluster,-Small-Footprint)
-  * [Multi-Zone Cluster, Large footprint](Multi-Zone-Cluster,-Large-footprint)
-  * [Multi-Region Cluster, Large footprint](Multi-Region-Cluster,-Large-footprint)
+  * [GKE Hybrid Small Topology 1.3 | AHR Manual](AHR-Hybrid-Small-topology-1.3)
+
+  * [Single-Zone Cluster, Small footprint 1.1](Single-Zone-Cluster,-Small-Footprint)
+  * [Multi-Zone Cluster, Large footprint 1.1](Multi-Zone-Cluster,-Large-footprint)
+  * [Multi-Region Cluster, Large footprint 1.1](Multi-Region-Cluster,-Large-footprint)
     * [Create Clusters](Multi-Region-Cluster,-Large-footprint#create-clusters)
     * [Cassandra](Multi-Region-Cluster,-Large-footprint#cassandra-ring) 
     * [Runtimes](Multi-Region-Cluster,-Large-footprint#create-runtimes) 
