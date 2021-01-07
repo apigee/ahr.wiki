@@ -204,7 +204,7 @@ Output:
 # Apigee Hybrid Runtime Installation
 ?. Get Hybrid distribution code
 ```
-ahr-runtime-ctl get
+ahr-runtime-ctl get-apigeectl
 ```
 ?. Define APIGEECTL_HOME and add its bin directory to the PATH
 ```
