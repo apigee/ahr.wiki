@@ -161,6 +161,25 @@ export ASM_RELEASE=$(echo "$ASM_VERSION"|awk '{sub(/\.[0-9]+-asm\.[0-9]+/,"");pr
 ahr-cluster-ctl template $AHR_HOME/templates/istio-operator-$ASM_RELEASE-$ASM_PROFILE.yaml > $ASM_CONFIG
 ```
 
+## Configure your GKE cluster to recognise Istio Mesh for the Anthos/ASM Dashboards to work correctly
+
+?. Add MESH_ID label to the cluster labels
+```
+ahr-cluster-ctl cluster-add-labels "mesh_id=proj-$PROJECT_NUMBER"
+```
+
+?. Enable workload identity for the GKE cluster
+```
+export WORKLOAD_POOL=${PROJECT}.svc.id.goog
+
+gcloud container clusters update ${CLUSTER} --project=${PROJECT} --zone=$CLUSTER_ZONE --workload-pool=${WORKLOAD_POOL}
+```
+
+?. Initialise ASM mesh
+```
+curl -H "Authorization: Bearer $(token)" "https://meshconfig.googleapis.com/v1alpha1/projects/${PROJECT}:initialize" --data 
+```
+
 ?. Install ASM
 NOTE: notice that we are using asm-gcp profile hardcoded in the istio-operator.yaml `spec.profile` field, that's why we don't need to use explicit profile command-line option
 ```
