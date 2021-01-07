@@ -208,7 +208,7 @@ ahr-runtime-ctl get
 ```
 ?. Define APIGEECTL_HOME and add its bin directory to the PATH
 ```
-export APIGEECTL_HOME=$HYBRID_HOME/$(tar tf $HYBRID_HOME/$HYBRID_TARBALL | grep VERSION.txt | cut -d "/" -f 1)
+export APIGEECTL_HOME=$HYBRID_HOME/$(tar tf $HYBRID_HOME/$APIGEECTL_TARBALL | grep VERSION.txt | cut -d "/" -f 1)
 export PATH=$APIGEECTL_HOME:$PATH
 ```
 
