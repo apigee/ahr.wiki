@@ -128,17 +128,6 @@ export ASM_HOME=$HYBRID_HOME/istio-$ASM_VERSION
 export PATH=$ASM_HOME/bin:$PATH
 ```
 
-
-
-?. Define a mesh_id label to the cluster in the format proj-PROJECT_NUMBER, where PROJECT_NUMBER is the project number of the project that the cluster will be created in. 
-
-The mesh_id label is required for metrics to get displayed on the Anthos Service Mesh dashboard in the Cloud Console. 
-```
-export PROJECT_NUMBER=$(gcloud projects describe ${PROJECT} --format="value(projectNumber)")
-export MESH_ID=proj-$PROJECT_NUMBER
-```
-
-
 ?. Inspect `$HYBRID_ENV`
 ```
 vi $HYBRID_ENV
@@ -154,6 +143,7 @@ export PATH=~/bin:$PATH
 
 > NOTE: in this case, we need to define PROJECT_NUMBER. MESH_ID is a `proj-$PROJECT_NUMBER` value. We use $ref to preserve original istio-operator.yaml comments intact. They are useless for kpt, as the markers are broken. They still are a good reference.
 
+
 ```
 export ASM_PROFILE=asm-gcp
 
@@ -167,7 +157,7 @@ ahr-cluster-ctl template $AHR_HOME/templates/istio-operator-$ASM_RELEASE-$ASM_PR
 
 ## Configure your GKE cluster to recognise Istio Mesh for the Anthos/ASM Dashboards to work correctly
 
-?. Add MESH_ID label to the cluster labels
+?. Add MESH_ID label to the cluster labels. The mesh_id label is required for metrics to get displayed on the Anthos Service Mesh dashboard in the Cloud Console. 
 ```
 ahr-cluster-ctl cluster-add-labels "mesh_id=proj-$PROJECT_NUMBER"
 ```
