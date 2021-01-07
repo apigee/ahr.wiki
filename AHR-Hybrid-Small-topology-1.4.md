@@ -291,7 +291,7 @@ gcloud projects add-iam-policy-binding $PROJECT --member $ACCOUNT --role roles/a
 
 ?. Generate Runtime Configuration yaml file
 ```
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-13-template.yaml > $RUNTIME_CONFIG
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-14-template.yaml > $RUNTIME_CONFIG
 ```
 ?. Inspect generated runtime configuration file
 ```
