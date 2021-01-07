@@ -92,6 +92,15 @@ sed -i -E "s/^(export RUNTIME_IP=).*/\1$RUNTIME_IP/g" $HYBRID_ENV
 ```
 source $HYBRID_ENV
 ```
+
+
+# Source helper functions into a current bash session
+
+?. Later, we would need a number of functions like token(), wait-for-ready(), defined in ahr-lib.sh. Let's instantiate them.
+```
+source $AHR_HOME/bin/ahr-lib.sh
+```
+
 ## Create GKE Cluster
 
 ?. Define cluster configuration file using provided small topology cluster template
