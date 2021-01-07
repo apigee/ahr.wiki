@@ -133,7 +133,11 @@ export PATH=$ASM_HOME/bin:$PATH
 ?. Define a mesh_id label to the cluster in the format proj-PROJECT_NUMBER, where PROJECT_NUMBER is the project number of the project that the cluster will be created in. 
 
 The mesh_id label is required for metrics to get displayed on the Anthos Service Mesh dashboard in the Cloud Console. 
-> NOTE: PROJECT_NUMBER and MESH_ID are defined in $HYBRID_ENV
+```
+export PROJECT_NUMBER=$(gcloud projects describe ${PROJECT} --format="value(projectNumber)")
+export MESH_ID=proj-$PROJECT_NUMBER
+```
+
 
 ?. Inspect `$HYBRID_ENV`
 ```
