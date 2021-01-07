@@ -146,13 +146,6 @@ ahr-verify-ctl prereqs-install-yq
 export PATH=~/bin:$PATH
 ```
 
-## IstioOperator Manifest: from anthos-service-mesh-packages
-
-?. We need to IstioOperator Manifest to customise ASM ingress gateway for Hybrid needs. Let's use provided template
-```
-ahr-cluster-ctl asm-template $ASM_TEMPLATE > $ASM_CONFIG
-```
-
 ## IstioOperator Manifest: $AHR_HOME/templates
 
 > NOTE: in this case, we need to define PROJECT_NUMBER. MESH_ID is a `proj-$PROJECT_NUMBER` value. We use $ref to preserve original istio-operator.yaml comments intact. They are useless for kpt, as the markers are broken. They still are a good reference.
