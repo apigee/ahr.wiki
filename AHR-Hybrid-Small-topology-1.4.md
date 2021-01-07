@@ -171,7 +171,7 @@ ahr-cluster-ctl template $AHR_HOME/templates/istio-operator-$ASM_RELEASE-$ASM_PR
 ?. Install ASM
 NOTE: notice that we are using asm-gcp profile hardcoded in the istio-operator.yaml `spec.profile` field, that's why we don't need to use explicit profile command-line option
 ```
-istioctl manifest apply -f $ASM_CONFIG
+istioctl install -f $ASM_CONFIG
 ```
 Output:
 ```
