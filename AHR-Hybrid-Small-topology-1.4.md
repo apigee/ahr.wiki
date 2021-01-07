@@ -180,7 +180,7 @@ gcloud container clusters update ${CLUSTER} --project=${PROJECT} --zone=$CLUSTER
 
 ?. Initialise ASM mesh
 ```
-curl -H "Authorization: Bearer $(token)" "https://meshconfig.googleapis.com/v1alpha1/projects/${PROJECT}:initialize" --data 
+curl -H "Authorization: Bearer $(token)" "https://meshconfig.googleapis.com/v1alpha1/projects/${PROJECT}:initialize" --data ''
 ```
 
 ?. Install ASM
@@ -235,11 +235,6 @@ export PATH=$APIGEECTL_HOME:$PATH
 
 
 ## Create Organization, Environment, and Environment group
-
-?. We would need wait-for-ready() function defined in ahr-lib.sh. Let's instanciate it
-```
-source $AHR_HOME/bin/ahr-lib.sh
-``` 
 
 ?. Verify if Organization name we are going to use passes validity checks
 ```
