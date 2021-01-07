@@ -19,7 +19,7 @@ export PATH=$AHR_HOME/bin:$PATH
 ?. Configure hybrid install environment location
 ```
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-14.env
 ```
 ?. Create HYBRID_HOME directory, if it does not exist.
 ```
@@ -27,7 +27,7 @@ mkdir -p $HYBRID_HOME
 ```
 ?. Use provided example configuraton for a small footprint hybrid runtime cluster.
 ```
-cp $AHR_HOME/examples/hybrid-sz-s-1.3.sh $HYBRID_ENV
+cp $AHR_HOME/examples/hybrid-sz-s-1.4.sh $HYBRID_ENV
 ```
 
 TODO: Add tour on HYBRID_ENV variables; or vi `$HYBRID_ENV`
