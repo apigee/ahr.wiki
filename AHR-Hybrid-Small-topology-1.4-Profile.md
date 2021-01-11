@@ -49,7 +49,7 @@ source $AHR_HOME/bin/ahr-completion.bash
 
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.3.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.4.env
 source $HYBRID_ENV
 
 source <(kubectl completion bash)
@@ -59,7 +59,7 @@ export PATH=$ASM_HOME/bin:$PATH
 
 source $ASM_HOME/tools/istioctl.bash
 
-export APIGEECTL_HOME=$HYBRID_HOME/$(tar tf $HYBRID_HOME/$HYBRID_TARBALL | grep VERSION.txt | cut -d "/" -f 1)
+export APIGEECTL_HOME=$HYBRID_HOME/$(tar tf $HYBRID_HOME/$APIGEECTL_TARBALL | grep VERSION.txt | cut -d "/" -f 1)
 export PATH=$APIGEECTL_HOME:$PATH
 ```
 
@@ -70,7 +70,7 @@ export PATH=$APIGEECTL_HOME:$PATH
 ```
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.3.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.4.env
 source $HYBRID_ENV
 $AHR_HOME/proxies/deploy.sh
 ```
@@ -82,7 +82,7 @@ $AHR_HOME/proxies/deploy.sh
 ```
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.3.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.4.env
 source $HYBRID_ENV
 ```
 
