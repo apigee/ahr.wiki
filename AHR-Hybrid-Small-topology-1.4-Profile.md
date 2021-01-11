@@ -90,3 +90,9 @@ source $HYBRID_ENV
 ```
 curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
 ```
+
+
+?. To remove hybrid installation
+```
+ahr-runtime-ctl apigeectl delete -f $RUNTIME_CONFIG --all
+```
