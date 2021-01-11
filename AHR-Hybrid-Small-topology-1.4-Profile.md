@@ -7,7 +7,7 @@ git clone https://github.com/apigee/ahr.git
 export AHR_HOME=$PWD/ahr
 export PATH=$AHR_HOME/bin:$PATH
 ```
-2. [OPTIONAL] If you want override an installation platform, default region and zone for a cluster location, as well as ASM version, define appropriate variable.
+2. [OPTIONAL: SKIP WHEN NOT SURE IF YOU NEED IT] If you want override an installation platform, default region and zone for a cluster location, as well as ASM version, define appropriate variable.
 
 > NOTE: Don't forget to either incorporate those values in the $HYBRID_ENV or re-apply them at the beginning of every new session.
 ```
