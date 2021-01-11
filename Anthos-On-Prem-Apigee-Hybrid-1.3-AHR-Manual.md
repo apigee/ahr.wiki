@@ -41,7 +41,7 @@ sudo apt install -y jq
 ?. Configure HYBRID_HOME directory location and HYBRID_ENV environment variables configuration file
 ```
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.3.env
 ```
 
 ?. Create $HYBRID_HOME directory and clone single zone small hybrid 1.3 template
@@ -290,7 +290,7 @@ openssl x509 -in $RUNTIME_SSL_CERT -text -noout
 
 ?. Generate Runtime Configuration yaml file
 ```
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-130-template.yaml > $RUNTIME_CONFIG
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-1.3-template.yaml > $RUNTIME_CONFIG
 ```
 ?. Inspect generated runtime configuration file
 ```

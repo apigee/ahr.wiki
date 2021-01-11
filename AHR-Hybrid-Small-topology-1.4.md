@@ -19,7 +19,7 @@ export PATH=$AHR_HOME/bin:$PATH
 ?. Configure hybrid install environment location
 ```
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-14.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.4.env
 ```
 ?. Create HYBRID_HOME directory, if it does not exist.
 ```
@@ -291,7 +291,7 @@ gcloud projects add-iam-policy-binding $PROJECT --member $ACCOUNT --role roles/a
 
 ?. Generate Runtime Configuration yaml file
 ```
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-14-template.yaml > $RUNTIME_CONFIG
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-1.4-template.yaml > $RUNTIME_CONFIG
 ```
 ?. Inspect generated runtime configuration file
 ```

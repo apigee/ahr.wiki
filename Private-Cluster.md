@@ -368,7 +368,7 @@ Apigee Hybrid Org/Env Permission:
 
 ?. Generate Runtime Config file
 ```
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-template.yaml > $RUNTIME_CONFIG
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-1.1-template.yaml > $RUNTIME_CONFIG
 ```
 ?. Look around generated runtime config file
 ```

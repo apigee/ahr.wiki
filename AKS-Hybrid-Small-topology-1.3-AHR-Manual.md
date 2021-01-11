@@ -100,7 +100,7 @@ export PATH=$AHR_HOME/bin:$PATH
 
 ?. Define the hybrid configuration file name
 ```
-export HYBRID_ENV=$HYBRID_HOME/hybrid-13.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.3.env
 ```
 
 
@@ -651,7 +651,7 @@ export PATH=$APIGEECTL_HOME:$PATH
 
 ?. Generate Runtime Configuration yaml file
 ```
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-13-template.yaml > $RUNTIME_CONFIG
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-1.3-template.yaml > $RUNTIME_CONFIG
 ```
 ?. Inspect generated runtime configuration file
 ```

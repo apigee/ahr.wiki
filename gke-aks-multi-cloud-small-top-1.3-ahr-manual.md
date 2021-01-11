@@ -1012,7 +1012,7 @@ export PATH=$APIGEECTL_HOME:$PATH
 
 ?. Generate Runtime Configuration yaml file
 ```
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-13-template.yaml > $RUNTIME_CONFIG
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-1.3-template.yaml > $RUNTIME_CONFIG
 ```
 
 ?. Deploy Init and runtime Hybrid Components
@@ -1161,7 +1161,7 @@ istioctl install -f $ASM_CONFIG
 
 ?. Generate Runtime Configuration yaml file
 ```
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-13-template.yaml > $RUNTIME_CONFIG
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-1.3-template.yaml > $RUNTIME_CONFIG
 ```
 
 ### Configure the multi-region seed host

@@ -48,7 +48,7 @@ source $AHR_HOME/bin/ahr-completion.bash
 
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.3.env
 source $HYBRID_ENV
 
 source <(kubectl completion bash)
@@ -69,7 +69,7 @@ export PATH=$APIGEECTL_HOME:$PATH
 ```
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.3.env
 source $HYBRID_ENV
 $AHR_HOME/proxies/deploy.sh
 ```
@@ -81,7 +81,7 @@ $AHR_HOME/proxies/deploy.sh
 ```
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-130.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.3.env
 source $HYBRID_ENV
 ```
 

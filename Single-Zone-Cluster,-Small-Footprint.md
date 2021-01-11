@@ -97,7 +97,7 @@ ahr-cluster-ctl create
 source <(ahr-runtime-ctl home)
 
 
-ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-template.yaml > $RUNTIME_CONFIG
+ahr-runtime-ctl template $AHR_HOME/templates/overrides-small-1.1-template.yaml > $RUNTIME_CONFIG
 ```
 
 ## Verify prerequisites
