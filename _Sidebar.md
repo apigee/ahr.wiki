@@ -3,6 +3,7 @@
   * [Temp: asm](temp-asm)
 
 [AHR: User Guide](ahr-user-guide)
+  * [Install Profile](ahr-runtime-ctl-install-profile)
   * [Variables REF](ahr-user-guide#variables)
   * [Autocomplete](ahr-user-guide#autocomplete)
   * [Functions REF](ahr-user-guide#functions)
