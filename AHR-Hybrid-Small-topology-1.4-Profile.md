@@ -17,8 +17,9 @@ export PLATFORM=${PLATFORM:-linux}  # linux | osx | win
 export REGION=us-central1
 export ZONE=us-central1-f
 
-# export ASM_VERSION=1.5.10-asm.2
-export ASM_VERSION=1.6.11-asm.1
+# export ASM_VERSION=1.6.11-asm.1
+export ASM_VERSION=1.7.3-asm.6
+
 ```
 
 3. Set up PROJECT environment variable. 
@@ -35,7 +36,20 @@ export PROJECT=$(gcloud config get-value project)
 echo $PROJECT
 ```
 
-4. Install a hybrid profile `small`
+4. Configure Apigee Hybrid Version we want to install.
+
+As per [Hybrid release notes](https://cloud.google.com/apigee/docs/release/notes/apigee-release-notes#apigee-hybrid-releases), there are minor.major and patch versions of the Hybrid versions. To set up a specific version, you need to configure a HYBRID_VERSION environment variable. This value will be persisted in the HYBRID_ENV source-able shell file. 
+
+This variable is optional. If you don't specify it, the `ahr-runtime-ctl install-profile` values will be used.
+
+You can if you wish override HYBRID_HOME variable which is a directory where all install artefacts are create. If you don't, the default will be used, which is ~/apigee-hybrid-install
+
+```
+export HYBRID_VERSION=1.4.0
+```
+
+
+5. Install a hybrid profile `small`
 ```
 ahr-runtime-ctl install-profile small asm-gcp
 ```
