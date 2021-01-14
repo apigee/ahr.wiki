@@ -36,7 +36,7 @@ echo $PROJECT
 
 4. Install a hybrid profile `small`
 ```
-ahr-runtime-ctl install-profile $PROJECT small asm-gcp
+ahr-runtime-ctl install-profile small asm-gcp
 ```
 
 ## To reset environment in a new session
