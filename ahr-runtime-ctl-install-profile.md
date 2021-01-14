@@ -16,6 +16,8 @@ MACHINE_TYPE_DATA MACHINE_TYPE_RUNTIME: node specs
 
 CERT_MANAGER_MANIFEST
 
+
+
 ASM_VERSION: 1.6.xxx or 1.7.xxx
 
 
@@ -27,3 +29,21 @@ ASM_VERSION: 1.6.xxx or 1.7.xxx
   
    cluster cert-manager gcp-ip istio apigee-org runtime 
     
+
+
+
+## Usage:
+
+```
+cd ~
+git clone https://github.com/apigee/ahr.git
+
+export AHR_HOME=~/ahr
+export PATH=$AHR_HOME/bin:$PATH
+
+
+export HYBRID_VERSION=1.4.0
+ahr-runtime-ctl install-profile small asm-gcp
+
+
+```
