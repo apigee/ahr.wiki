@@ -41,8 +41,9 @@ git clone https://github.com/apigee/ahr.git
 export AHR_HOME=~/ahr
 export PATH=$AHR_HOME/bin:$PATH
 
-
+export PROJECT=$(gcloud config get-value project)
 export HYBRID_VERSION=1.4.0
+
 ahr-runtime-ctl install-profile small asm-gcp
 
 
