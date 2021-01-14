@@ -46,7 +46,7 @@ export HYBRID_VERSION=1.3.3
 
 
 
-4. Install a hybrid profile `small`
+5. Install a hybrid profile `small`
 ```
 ahr-runtime-ctl install-profile small asm-gcp
 ```
