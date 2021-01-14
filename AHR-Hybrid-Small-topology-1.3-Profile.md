@@ -4,7 +4,7 @@
 ```
 git clone https://github.com/apigee/ahr.git
 
-export AHR_HOME=$PWD/ahr
+export AHR_HOME=~/ahr
 export PATH=$AHR_HOME/bin:$PATH
 ```
 2. [OPTIONAL] If you want override an installation platform, default region and zone for a cluster location, as well as ASM version, define appropriate variable.
