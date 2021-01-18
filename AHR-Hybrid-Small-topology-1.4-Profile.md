@@ -59,6 +59,12 @@ ahr-runtime-ctl install-profile small asm-gcp
 
 ## To reset environment in a new session
 ```
+source ~/apigee-hybrid-install/source.env
+```
+
+This is a 'shortcut' for:
+
+```
 export AHR_HOME=~/ahr
 export PATH=$AHR_HOME/bin:$PATH
 
