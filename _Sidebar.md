@@ -28,6 +28,9 @@
 ---
 
   * [TADA: Apigee Hybrid Container Traffic Analysis with tcpdump for Target Requests](tada-apigee-hybrid-tcpdump)
+  * [TADAA: Cloud Code IDE Java Callout Debugging](tadaa-cloud-code-apigee-hybrid-javacallout-debugging)
+
+
 ---
   * [Hybrid Ingress Walkthrough 1.3](Hybrid-Ingress-Walkthrough-1.3)
   * [List of Components for Air-gapped Deployments](List-of-Components-for-Air-gapped-Deployments)
