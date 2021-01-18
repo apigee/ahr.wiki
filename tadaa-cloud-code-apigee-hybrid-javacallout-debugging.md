@@ -67,7 +67,8 @@ kubectl edit rs -n apigee $RS
 ```
 
 Like this: 
-![Replica Set Debug Port Patch](images/tadaa-debug-port-patch.png)
+
+<img src="images/tadaa-debug-port-patch.png" alt="Replica Set Debug Port Patch" width="600">
 
 ?. Add container environment variable for container `name: apigee-runtime` at the `containers:env:` location
 
@@ -76,7 +77,10 @@ Like this:
           value: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=50005,quiet=y
 ```
 See the snapshot for reference:
-![Replicat Set Patch Java Tool Options](images/tadaa-debug-java-tool-options-patch.png)
+
+<img src="images/tadaa-debug-java-tool-options-patch.png" alt="Replicat Set Patch Java Tool Options" width="600">
+
+
 
 ?. Save changes.
 
@@ -213,7 +217,7 @@ http://ide.cloud.google.com/
 
 ?. Switch to the Cloud Code - Kubernetes tab, In the KUBERNETES EXPLORER pane expand your hybrid cluster, and select apigee namespace as active one, right-click Set as Active Namespace
 
-![Kubernetes Explorer default ns apigee](images/tadaa-code-k8s-explorer.png)
+<img src="images/tadaa-code-k8s-explorer.png" alt="Kubernetes Explorer default ns apigee" width="350">
 
 
 ?. Click on Open Workspace button, select your home directory as a workspace root.
@@ -231,11 +235,11 @@ http://ide.cloud.google.com/
 
 ?. Select Add Configuration...
 
-![Debug Add Configuration](images/tadaa-code-debug-add-configuration.png)
+<img src="images/tadaa-code-debug-add-configuration.png" alt="Debug Add Configuration" width="400">
 
 ?. Select Cloud Code: Attach (Java) to k8s Pod
 
-![Attache Java K8s Pod](images/tadaa-code-k8s-pod.png)
+<img src="images/tadaa-code-k8s-pod.png" alt="Attache Java K8s Pod" width="500">
 
 ?. Edit the launch.json file to finetune a podSelector as follows:
 ```
@@ -253,11 +257,13 @@ http://ide.cloud.google.com/
 
 ?. Switch to the Debug tab and start the debugging session.
 
-![Start Debugging](images/tadaa-code-start-debugging.png)
+
+<img src="images/tadaa-code-start-debugging.png" alt="Start Debugging" width="500">
+
 
 ?. Keep an eye on the Output pane. It reflects the fact that Cloud Code now is attached to the running container. You can explor list of threads of the debugged JVM now.
 
-![Debug Attached Output](images/tadaa-code-attach-output.png)
+<img src="images/tadaa-code-attach-output.png" alt="Debug Attached Output" width="700">
 
 
 ## Debugging json-sanitizer Java Callout
