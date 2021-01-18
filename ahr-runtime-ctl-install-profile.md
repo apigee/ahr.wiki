@@ -48,3 +48,9 @@ ahr-runtime-ctl install-profile small asm-gcp
 
 
 ```
+
+## To init a new session
+```
+source <path-to-hybrid-install-directory>/source.env
+```
+```
