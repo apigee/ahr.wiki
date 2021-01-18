@@ -172,8 +172,7 @@ kubectl exec -it -n apigee $POD -- /bin/bash
 
 If you have so many environment groups that do not remember their hostnames, look at the Apigee UI under Admin/Environments/Groups. For example:
 
-
-![Env Group hostname](images/tadaa-env-group-hostname.png)
+<img src="images/tadaa-env-group-hostname.png" alt="Env Group hostname" width="600">
 
 
 ```
