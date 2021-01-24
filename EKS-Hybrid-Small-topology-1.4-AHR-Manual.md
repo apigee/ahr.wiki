@@ -1,6 +1,6 @@
 # AWS/EKS Hybrid Small topology 1.4
 
-*WIP:* [ ] ETA, Mon 18 2021
+*WIP:* [ ] ETA, Mon 25 2021
 
 
  Prerequites:
