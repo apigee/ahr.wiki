@@ -655,9 +655,10 @@ $AHR_HOME/proxies/deploy.sh
 ```
 
 ## Execute test request
-Test Request for Ping proxy
+For a test Request for Ping proxy we need to use any of the two IP addressed, provisioned by AWS via EIP allocations.
+Let's pick up first one.
 ```
-curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
+curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP1" --http1.1
 ```
 ?. Turn the TRACE-ing on, re-send a test request and observe TRACE session results
 
