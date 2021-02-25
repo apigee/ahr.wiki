@@ -2,7 +2,7 @@
 
 This walkthrough allows you installa a multi-cloud topology of Apigee Hybrid. The required infrastructure is provisioned. Clusters are provisioned. Hybrid runtime is installed.
 
-![mc gke eks components](images/mc-gke-eks-component-diagram.png)
+<img src="images/mc-gke-eks-component-diagram.png" alt="mc gke eks components" width="450">
 
 All required configuration files and scripts are located in the examples-mc-gke-eks directory of the ahr repo
 https://github.com/apigee/ahr/tree/main/examples-mc-gke-eks.
@@ -76,6 +76,12 @@ cd $HYBRID_HOME
 
 ## Next Steps
 
+?. Attach your EKS cluster to Anthos getting a token
+```
+CLUSTER_SECRET=$(kubectl get serviceaccount anthos-user -o jsonpath='{$.secrets[0].name}')
+kubectl get secret ${CLUSTER_SECRET} -o jsonpath='{$.data.token}' | base64 --decode
+```
+
 ?. Look around the $HYBRID_HOME directory. 
 
 ?. To init a session with your project variables
@@ -124,7 +130,7 @@ curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$
 
 ```
 export RUNTIME_HOST_ALIAS=
-export RUNTIME_IP=10.9.4.19
+export RUNTIME_IP=
  
  
 curl -k https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
