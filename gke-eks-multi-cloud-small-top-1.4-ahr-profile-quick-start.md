@@ -78,8 +78,8 @@ cd $HYBRID_HOME
 
 ?. Attach your EKS cluster to Anthos getting a token
 ```
-CLUSTER_SECRET=$(kubectl get serviceaccount anthos-user -o jsonpath='{$.secrets[0].name}')
-kubectl get secret ${CLUSTER_SECRET} -o jsonpath='{$.data.token}' | base64 --decode
+CLUSTER_SECRET=$(kubectl --context cluster-eks get serviceaccount anthos-user -o jsonpath='{$.secrets[0].name}')
+kubectl --context cluster-eks get secret ${CLUSTER_SECRET} -o jsonpath='{$.data.token}' | base64 --decode
 ```
 
 ?. Look around the $HYBRID_HOME directory. 
