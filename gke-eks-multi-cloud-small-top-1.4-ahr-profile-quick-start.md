@@ -126,8 +126,18 @@ Right now there is no GTL in front of two cluster services. That is left as a ho
 curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
 ```
 
-?. For AWS cluster, there is an internal network load balancer configured. To execute a request to the ping proxy, login into your AWS jumpbox, then find a RUNTIME_IP value by pinging an FQDN of the internal nlb. By pinging it repeatably, you will discover all three IP addresses. Then define your helper environment variables and execute a curl command
+?. For AWS cluster, there is an internal network load balancer configured. Make a note of the `EXTERNAL-IP` field value.
 
+```
+kubectl --context cluster-eks get services -n istio-system istio-ingressgateway
+```
+
+?. Login into your AWS jumpbox, then find a RUNTIME_IP value by pinging an FQDN of the internal nlb. By pinging it repeatably, you will discover all three IP addresses
+```
+ping <fqdn-of-the-service-EXTERNAL-IP-field-for-ingress-gateway-service>
+```
+
+?. To execute a request to the ping proxy, define your helper environment variables and execute a curl command
 ```
 export RUNTIME_HOST_ALIAS=
 export RUNTIME_IP=
