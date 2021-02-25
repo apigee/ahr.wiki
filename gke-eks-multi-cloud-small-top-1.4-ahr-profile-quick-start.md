@@ -56,7 +56,7 @@ export AWS_REGION=us-east-1
 ```
 export AHR_HOME=~/ahr
 
-cd $AHR_HOME
+cd ~
 git clone https://github.com/apigee/ahr.git
 ```
 
