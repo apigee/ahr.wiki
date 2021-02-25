@@ -71,7 +71,7 @@ cp -R $AHR_HOME/examples-mc-gke-eks/. $HYBRID_HOME
 ?. Run install
 ```
 cd $HYBRID_HOME
-./install.sh
+./install.sh |& tee mc-install-`date -u +"%Y-%m-%dT%H:%M:%SZ"`.log
 ```
 
 ## Next Steps
