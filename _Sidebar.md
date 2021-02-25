@@ -14,7 +14,7 @@
   * [GKE Hybrid Small Topology 1.4 | AHR Profile](AHR-Hybrid-Small-topology-1.4-Profile)
   * [GKE Hybrid Small Topology 1.4 | AHR Manual](AHR-Hybrid-Small-topology-1.4)
 
-  * [GKE/EKS Multi-cloud Small Topology 1.4 | AHR Profile Components ](gke-eks-multi-cloud-small-top-1.4-ahr-profile-comps)
+  * [GKE/EKS Multi-cloud Small Topology 1.4 | AHR Profile Quick Start ](gke-eks-multi-cloud-small-top-1.4-ahr-profile-quick-start)
 
   * [EKS Hybrid Small Topology 1.4 | AHR Manual](EKS-Hybrid-Small-topology-1.4-AHR-Manual)
 
