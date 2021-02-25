@@ -4,6 +4,26 @@ This walkthrough allows you installa a multi-cloud topology of Apigee Hybrid. Th
 
 ![mc gke eks components](images/mc-gke-eks-component-diagram.png)
 
+All required configuration files and scripts are located in the examples-mc-gke-eks directory of the ahr repo
+https://github.com/apigee/ahr/tree/main/examples-mc-gke-eks.
+
+We are using terraform modules to install
+
+*  GKE and AWS VPCs as well as configure VPN peering connection between them
+* we then overlay private networks for our Hybrid clusters and firewall rules, routes, and security groups to enable connectivity for Cassandra 7001,7000 gossip ports for internode communication.
+
+
+We then use curl to send a request to a GCP cluster creation API with a json datagram that describes GKE private cluster
+
+We use ClusterConfig manifest with eksctl command to create an EKS cluster.
+
+We then install Apigee Hybrid into a GKE cluster. 
+
+Then a sample ping proxy is deployed into our Hybrid org.
+
+Finally, we install an Apigee hybrid runtime into a EKS cluster while extending Cassandra ring across the clouds using a seed node.
+
+
 ## Install Steps
 
 ?. Have a GCP project and an AWS project ready.
@@ -88,8 +108,8 @@ ssh $GCP_OS_USERNAME@$GCP_JUMPBOX_IP -i ~/.ssh/id_gcp
 
 
 ?. Your configuration files are related like here:
-![mc config files](images/mc-gke-eks-config-files-diagram.png)
 
+<img src="images/mc-gke-eks-config-files-diagram.png" alt="mc config files" width="400">
 
 
 Right now there is no GTL in front of two cluster services. That is left as a homework for the reader.
