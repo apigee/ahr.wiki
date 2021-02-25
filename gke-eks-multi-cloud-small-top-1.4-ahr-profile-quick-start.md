@@ -2,7 +2,7 @@
 
 This walkthrough allows you installa a multi-cloud topology of Apigee Hybrid. The required infrastructure is provisioned. Clusters are provisioned. Hybrid runtime is installed.
 
-<img src="images/mc-gke-eks-component-diagram.png" alt="mc gke eks components" width="450">
+<img src="images/mc-gke-eks-component-diagram.png" alt="mc gke eks components" width="550">
 
 All required configuration files and scripts are located in the examples-mc-gke-eks directory of the ahr repo
 https://github.com/apigee/ahr/tree/main/examples-mc-gke-eks.
