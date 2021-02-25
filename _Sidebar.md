@@ -34,7 +34,9 @@
 
 
 ---
+### Deep Dives
   * [Hybrid Ingress Walkthrough 1.3](Hybrid-Ingress-Walkthrough-1.3)
+  * [Hybrid CRD Objects Diagram 1.3.2](hybrid-crd-objects-diagram-1.3.2)
   * [List of Components for Air-gapped Deployments](List-of-Components-for-Air-gapped-Deployments)
 
 ### Archive
