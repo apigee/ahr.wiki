@@ -126,6 +126,7 @@ ssh $GCP_OS_USERNAME@$GCP_JUMPBOX_IP -i ~/.ssh/id_gcp
 
 <img src="images/mc-gke-eks-config-files-diagram.png" alt="mc config files" width="400">
 
+### Test Requests
 
 Right now there is no GTL in front of two cluster services. That is left as a homework for the reader.
 
@@ -153,6 +154,39 @@ export RUNTIME_IP=
  
  
 curl -k https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
+```
+
+### Multi-cloud connectivity check between Kubernetes containers
+
+?. In a 'gke' terminal session
+```
+kubectl --context $R1_CLUSTER run -i --tty busybox --image=busybox --restart=Never -- sh 
+```
+
+
+?. In an 'eks' terminal session
+```
+kubectl --context $R2_CLUSTER run -i --tty busybox --image=busybox --restart=Never -- sh
+```
+
+?. In each box
+```
+hostname -i
+```
+
+?. In a box, start an nc-based server. You always can use `nc -v 10.4.0.111 7000`, but this one is more satisfying. 
+```
+while true ; do  echo -e "HTTP/1.1 200 OK\n\n $(date)" | nc -l -p 7001  ; done
+```
+
+?. In the opposite box
+```
+nc -v 10.4.0.76 7001
+```
+?. You can delete busybox containers now
+```
+kubectl --context $R1_CLUSTER delete pod busybox
+kubectl --context $R2_CLUSTER delete pod busybo
 ```
 
 
