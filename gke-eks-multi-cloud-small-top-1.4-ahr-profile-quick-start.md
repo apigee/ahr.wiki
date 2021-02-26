@@ -108,13 +108,12 @@ echo $GCP_JUMPBOX_IP
 
 ?. To log in into GCP jumpbox
 ```
-ssh $GCP_OS_USERNAME@$GCP_JUMPBOX_IP -i ~/.ssh/id_gcp
+gcloud compute ssh vm-gcp --ssh-key-file ~/.ssh/id_gcp --zone $ZONE
 ```
 
 ?. Alternatively, to log in into GCP jumpbox
 ```
-gcloud compute ssh vm-gcp -i ~/.ssh/id_gcp
-
+ssh $GCP_OS_USERNAME@$GCP_JUMPBOX_IP -i ~/.ssh/id_gcp
 ```
 
 ?. To log in into AWS jumpbox
