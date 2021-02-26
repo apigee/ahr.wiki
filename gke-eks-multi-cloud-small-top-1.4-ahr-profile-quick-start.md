@@ -186,7 +186,7 @@ nc -v 10.4.0.76 7001
 ?. You can delete busybox containers now
 ```
 kubectl --context $R1_CLUSTER delete pod busybox
-kubectl --context $R2_CLUSTER delete pod busybo
+kubectl --context $R2_CLUSTER delete pod busybox
 ```
 
 
