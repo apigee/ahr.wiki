@@ -70,7 +70,7 @@ cp -R $AHR_HOME/examples-mc-gke-eks/. $HYBRID_HOME
 ```
 ?. Run install
 
-**WARNING:** Install take around 40 minutes. If you are using Cloud Shell, make sure you keep your install session alive, as CloudShell has 20 minutes inactivity timeout. 
+**WARNING:** Install take around 40 minutes. If you are using Cloud Shell, make sure you keep your install session alive, as CloudShell has  an inactivity timeout. For details, see: https://cloud.google.com/shell/docs/limitations#usage_limits
 
 ```
 cd $HYBRID_HOME
