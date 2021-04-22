@@ -14,7 +14,7 @@
   * [GKE Hybrid Small Topology 1.4 | AHR Profile](AHR-Hybrid-Small-topology-1.4-Profile)
   * [GKE Hybrid Small Topology 1.4 | AHR Manual](AHR-Hybrid-Small-topology-1.4)
 
-  * [GKE/EKS Multi-cloud Small Topology 1.4 | AHR Profile Quick Start ](gke-eks-multi-cloud-small-top-1.4-ahr-profile-quick-start)
+  * [GKE/EKS And GKE/EKS/AKS Multi-cloud Small Topology 1.4 | AHR Profile Quick Start ](gke-eks-aks-multi-cloud-small-top-1.4-ahr-profile-quick-start)
 
   * [EKS Hybrid Small Topology 1.4 | AHR Manual](EKS-Hybrid-Small-topology-1.4-AHR-Manual)
 
@@ -40,7 +40,7 @@
   * [List of Components for Air-gapped Deployments](List-of-Components-for-Air-gapped-Deployments)
 
 ### Archive
-
+  * [GKE/EKS Multi-cloud Small Topology 1.4 [single-project] | AHR Profile Quick Start ](gke-eks-multi-cloud-small-top-1.4-ahr-profile-quick-start)
   * [Single-Zone Cluster, Small footprint 1.1](Single-Zone-Cluster,-Small-Footprint)
   * [Multi-Zone Cluster, Large footprint 1.1](Multi-Zone-Cluster,-Large-footprint)
   * [Multi-Region Cluster, Large footprint 1.1](Multi-Region-Cluster,-Large-footprint)
