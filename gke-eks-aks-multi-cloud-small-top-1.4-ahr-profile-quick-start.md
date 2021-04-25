@@ -241,7 +241,7 @@ az account show
 ./install-apigee-hybrid-gke-eks.sh |& tee mc-install-`date -u +"%Y-%m-%dT%H:%M:%SZ"`.log
 ``` 
 
-## Send Test Proxy Reqest from jumpbox
+## Send Test Proxy Request from jumpbox
 
 We deliberated created hybrid istio ingress as Internal Load Balacers in each environment with an intention to set up a Global Load Balancer in front of them.
 
