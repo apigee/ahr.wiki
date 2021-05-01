@@ -1,0 +1,1 @@
+OpenShift 4.7 Hybrid 1.4
