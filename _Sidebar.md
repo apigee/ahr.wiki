@@ -16,7 +16,7 @@
 
   * [GKE/EKS And GKE/EKS/AKS Multi-cloud Small Topology 1.4 | AHR Profile Quick Start ](gke-eks-aks-multi-cloud-small-top-1.4-ahr-profile-quick-start)
 
-  * [Openshift 4.7 Hybrid Small Topology 1.4 | AHR Manual](Openshift-4.7-Hybrid-Small-topology-1.4-AHR-Manual)
+  * [OpenShift 4.7 Hybrid Small Topology 1.4 | AHR Manual](openshift-4.7-hybrid-small-topology-1.4-ahr-manual)
 
   * [EKS Hybrid Small Topology 1.4 | AHR Manual](EKS-Hybrid-Small-topology-1.4-AHR-Manual)
 
