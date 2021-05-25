@@ -10,7 +10,9 @@ Execution environment(s):
 > > 
 > > TODO: 
 > > * [ ] Certificates
-> > * [ ] Firewall rule: traffic between public endpoint :443 and pods and services? ranges 
+> > * [ ] Firewall rule: traffic between public endpoint :443 and pods and services? ranges
+> > * [x] istiod/15017
+> > * [x] apigee webhook 9443
 > > * [ ] Snapshots and outputs
 
 ## Private Cluster: Networking
@@ -39,6 +41,54 @@ It is worth to keep his excellent diagram for private cluster networking right b
 [[https://raw.githubusercontent.com/andreyk-code/no-inet-gke-cluster/master/diagram.png|width=600px|alt=AHR Logo]]
 
 ---
+
+### Firewall rules
+
+There is a number of firewall rules that need to be setup for a private cluster with/without VPC-SC
+
+* ssh access to the nodes
+
+* cluster: internal egress; all/all
+
+* cluster: google private endpoints; egress, 443
+
+* firewall rule for ingress healthchecks of the cluster
+
+  ```sh
+  --rules tcp:80,tcp:443,tcp:15021 \
+  --source-ranges 130.211.0.0/22,35.191.0.0/16 \
+  --direction INGRESS \
+  ```
+
+* istiod/15017;  inbound from master project to customer project.
+
+  Required by/for:
+  * Pilot discovery validation webhook
+  * validating CRDs
+
+  For Details: <https://cloud.google.com/service-mesh/docs/troubleshooting/troubleshoot-webhook>
+
+  <https://cloud.google.com/service-mesh/docs/revisions-overview#how_does_auto-injection_work>
+
+  Typical Error Mesage:
+
+  ```log
+  net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
+  ```
+
+* apigee webhook 9443;  inbound from master project to customer project.
+
+  Typical Error Mesage:
+
+  ```log
+  [apigeectl/init]
+  Error from server (InternalError): error when creating 
+  "STDIN": Internal error occurred: failed calling webhook 
+  "$ORG.apigee.cloud.google.com": Post "https://apigee-webhook-service.apigee-system.svc:443/
+  mutate-apigee-cloud-google-com-v1alpha1-apigeeorganization?timeout=30s":
+   dial tcp 10.4.1.18:9443: 
+  i/o timeout
+  ```
 
 # Qwiklabs Preamble
 ?. <start-qwiklabs-gcp-project-and-so-on...>
