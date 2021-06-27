@@ -123,7 +123,7 @@ ahr-cluster-ctl create
 kubectl apply --validate=false -f $CERT_MANAGER_MANIFEST
 ```
 
-## Install Anthos Service Mash
+## Install Anthos Service Mesh
 TODO: convert into a single operation, ahr-*-ctl
 TODO: WIP: there are some differences in installing 1.5.x and 1.6.x 
 
