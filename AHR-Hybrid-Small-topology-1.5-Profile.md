@@ -1,6 +1,6 @@
 ## To install small, single-zone topology and asm-gcp, using profiles
 
-A sample config file for a 1.4 hybrid installation that is used in this walkthrough is located here: https://github.com/apigee/ahr/blob/main/examples/hybrid-sz-s-1.4.sh.
+A sample config file for a 1.4 hybrid installation that is used in this walkthrough is located here: https://github.com/apigee/ahr/blob/main/examples/hybrid-sz-s-1.5.sh.
 
 
 1. Get ahr sources and set up AHR_HOME and PATH for ahr bin/ directory
@@ -48,7 +48,7 @@ This variable is optional. If you don't specify it, the `ahr-runtime-ctl install
 You can if you wish override HYBRID_HOME variable which is a directory where all install artefacts are create. If you don't, the default will be used, which is ~/apigee-hybrid-install
 
 ```
-export HYBRID_VERSION=1.4.0
+export HYBRID_VERSION=1.5.0
 ```
 
 
@@ -72,7 +72,7 @@ source $AHR_HOME/bin/ahr-completion.bash
 
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.4.0.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.5.0.env
 source $HYBRID_ENV
 
 source <(kubectl completion bash)
@@ -93,7 +93,7 @@ export PATH=$APIGEECTL_HOME:$PATH
 ```
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.4.0.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.5.0.env
 source $HYBRID_ENV
 $AHR_HOME/proxies/deploy.sh
 ```
@@ -105,7 +105,7 @@ $AHR_HOME/proxies/deploy.sh
 ```
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.4.0.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.5.0.env
 source $HYBRID_ENV
 ```
 
