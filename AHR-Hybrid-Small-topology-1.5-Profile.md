@@ -1,6 +1,6 @@
 ## To install small, single-zone topology and asm-gcp, using profiles
 
-A sample config file for a 1.4 hybrid installation that is used in this walkthrough is located here: https://github.com/apigee/ahr/blob/main/examples/hybrid-sz-s-1.5.sh.
+A sample config file for a 1.5 hybrid installation that is used in this walkthrough is located here: https://github.com/apigee/ahr/blob/main/examples/hybrid-sz-s-1.5.sh.
 
 
 1. Get ahr sources and set up AHR_HOME and PATH for ahr bin/ directory
