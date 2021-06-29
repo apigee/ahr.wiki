@@ -21,7 +21,7 @@ Cluster Type: `Multi-Zonal`
 
 | | config | region/zones | data x 3 | runtime x 3 |
 |-|-|-|-|-|
-| common | dc-all.sh |  | n1-standard-4  | n1-standard-4 |
+| common | dc-all.sh |  | e2-standard-4  | e2-standard-4 |
 | dc1-cluster | dc1-cluster-s-1.1.0.sh | us-east1 b, c, d |   |  |
 | dc2-cluster | dc2-cluster-s-1.1.0.sh | asia-east1 a, b, c |  |  |
 
@@ -301,7 +301,7 @@ source $HYBRID_HOME/dc2-cluster-l-1.1.0.sh;
 source <(ahr-runtime-ctl home)
 ```
 
-## Root CA Sertificate from dc1 to dc2
+## Root CA Certificate from dc1 to dc2
 
 
 ?. To install dc1 cluster Root CA certificate and key to the dc2:
