@@ -48,11 +48,14 @@ This variable is optional. If you don't specify it, the `ahr-runtime-ctl install
 You can if you wish override HYBRID_HOME variable which is a directory where all install artefacts are create. If you don't, the default will be used, which is ~/apigee-hybrid-install
 
 ```
-export HYBRID_VERSION=1.5.0
+export HYBRID_VERSION=1.5.1
 ```
 
 
 5. Install a hybrid profile `small`
+
+__NOTE:__ A default behaviour of install-profile subcommand is to display installation options and ask for confirmation.  To suppress the dialog, use `--quiet` option.
+
 ```
 ahr-runtime-ctl install-profile small asm-gcp
 ```
