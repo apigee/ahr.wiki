@@ -13,6 +13,10 @@ Properties of the profiles are summarised in a following table.
 |Cluster Template|[cluster-single-zone-one-nodepool-template.json](https://github.com/apigee/ahr/blob/main/templates/cluster-single-zone-one-nodepool-template.json)|[cluster-multi-zone-two-nodepools-template.json](https://github.com/apigee/ahr/blob/main/templates/cluster-multi-zone-two-nodepools-template.json)|
 |Runtime Config|[overrides-small-1.5-template.yaml](https://github.com/apigee/ahr/blob/main/templates/overrides-small-1.5-template.yaml)|[overrides-large-1.5-template.yaml](https://github.com/apigee/ahr/blob/main/templates/overrides-large-1.5-template.yaml)|
 
+Istio Operator Template: [istio-operator-1.7-asm-gcp.yaml](https://github.com/apigee/ahr/blob/main/templates/istio-operator-1.7-asm-gcp.yaml)
+
+---
+
 ## To install chosen topology
 
 1. Get ahr sources and set up AHR_HOME and PATH for ahr bin/ directory
@@ -87,7 +91,7 @@ Cluster Workloads:
 ![](images/gke-profile-15-small-cluster-workloads.png)
 
 
-### Large Small topology
+### Large topology
 
 Cluster Nodes:
 ![](images/gke-profile-15-large-cluster-nodes.png)
