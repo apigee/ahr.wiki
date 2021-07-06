@@ -1,6 +1,6 @@
 # Using Profiles to Install GCP/GKE Predefined Hybrid Topologies
 
-The `ahr-runtime-ctl install-profile` command allows you to quickly provision small or large hybrid instance using one-liner invocation.
+The `ahr-runtime-ctl install-profile <profile> asm-gcp` command allows you to quickly provision small or large hybrid instance using one-liner invocation.
 
 Simply use `small` or `large` value as a first positional parameter of the sub-command.
 
@@ -80,7 +80,7 @@ __NOTE:__ Use `large` if you wish to provision a large topology.
 ahr-runtime-ctl install-profile small asm-gcp
 ```
 
-## Some Usefule screenshots
+## Some Useful screenshots
 
 ### Small topology
 
