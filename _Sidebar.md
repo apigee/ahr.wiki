@@ -11,7 +11,7 @@
   * [Templating](ahr-user-guide#templating)
 
 ### Scenarios
-  * [GKE Hybrid Small Topology 1.5 | AHR Profile](AHR-Hybrid-Small-topology-1.5-Profile)
+  * [GKE Hybrid Small or Large Topology 1.5 | AHR Profile](AHR-Hybrid-Small-or-Large-Topology-1.5-Profile)
   * [GKE Hybrid Small Topology 1.4 | AHR Manual](AHR-Hybrid-Small-topology-1.4)
 
   * [GKE/EKS And GKE/EKS/AKS Multi-cloud Small Topology 1.4 | AHR Profile Quick Start ](gke-eks-aks-multi-cloud-small-top-1.4-ahr-profile-quick-start)
