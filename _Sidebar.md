@@ -10,6 +10,10 @@
   * [Idioms](ahr-user-guide#idioms)
   * [Templating](ahr-user-guide#templating)
 
+---
+
+[Bastion Host](bastion-host)
+
 ### Scenarios
   * [GKE Hybrid Small or Large Topology 1.5 | AHR Profile](AHR-Hybrid-Small-or-Large-Topology-1.5-Profile)
   * [GKE Hybrid Small Topology 1.4 | AHR Manual](AHR-Hybrid-Small-topology-1.4)
