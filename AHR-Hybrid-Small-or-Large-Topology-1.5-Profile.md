@@ -160,6 +160,17 @@ curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$
 ![](images/gke-profile-15-request-debug.png)
 
 ## To remove hybrid installation
+
 ```sh
 ahr-runtime-ctl apigeectl delete -f $RUNTIME_CONFIG --all
+```
+
+## To remove walkthrough-created objects
+
+```sh
+ahr-cluster-ctl delete
+
+ahr-sa-ctl delete-sa
+
+gcloud compute addresses delete runtime-ip --region=$REGION
 ```
