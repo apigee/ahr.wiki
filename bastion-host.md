@@ -95,7 +95,7 @@ gcloud compute instances create bastion \
 
 ```sh
 sudo apt-get update
-sudo apt install -y mc dnsutils git jq
+sudo apt install -y mc dnsutils git jq kubectl
 ```
 
 1. You might not have bash completion package installed. If that's the case, you will see an error when trying to auto-complete custom completions: `# for: bash: _get_comp_words_by_ref: command not found`
