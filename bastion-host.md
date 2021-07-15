@@ -13,7 +13,8 @@ We are going to:
 
 1. In the GCP Console, activate Cloud Shell
 
-1. Define PROJECT variable
+1. Define PROJECT variable.
+Click at the Authorize button when asked.
 
 ```sh
 export PROJECT=<your-project-id>
