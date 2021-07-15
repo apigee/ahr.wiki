@@ -17,6 +17,8 @@ We are going to:
 
 ```sh
 export PROJECT=<your-project-id>
+
+gcloud config set project $PROJECT
 ```
 
 1. Create a service account for installation purposes. Click at the Authorize button when asked.
