@@ -328,7 +328,35 @@ type: Opaque
 
 ## Create Secret Using Generated Key and Certificate.
 
-apigectl generates secrete using following template from templates/virtualhosts.yaml
+apigectl generates secrete using following template from templates/virtualhosts.yaml:
+
+* for 1.3.x and later:
+
+```
+{{- if $.Org }}
+{{- range $index, $vh := $.Virtualhosts }}
+{{- $certName := (printf "%s-%s" $.Org $vh.Name) }}
+{{- if and (not $vh.SSLSecret) (and $vh.SSLCertPath $vh.SSLKeyPath) }}
+---
+## tls certs secret for {{ $.Org }}-{{ $vh.Name }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: "{{ $certName }}"
+  namespace: {{ $.IstioNamespace }}
+type: Opaque
+data:
+  cert: |
+    {{ loadFileForSecret $vh.SSLCertPath }}
+  key: |
+    {{ loadFileForSecret $vh.SSLKeyPath }}
+  {{- if $vh.CaCertPath }}
+  cacert: |
+    {{ loadFileForSecret $vh.CaCertPath }}
+  {{- end }}
+```
+* for 1.2.x and earlier:
+
 ```
 ## tls certs secret for {{ $.org }}-{{ $vh.Name }}                                                                                                                
 apiVersion: v1                                                                                                                                                    
@@ -345,14 +373,14 @@ data:
 ---                                                                                                                                                               
 {{- end }} 
 ```
-## Recreate tls secret
+## Recreate tls secret [1.3.x and later]
 
 > **NOTE:** We are using SDS/credentialName to provide zero downtime for certificate rotation.
 
 ```
-kubectl -n istio-system delete secret $ORG-$ENV-certs
+kubectl -n istio-system delete secret $ORG-$ENV
 
-kubectl -n istio-system create secret tls $ORG-$ENV-certs --key $RUNTIME_SSL_KEY --cert $RUNTIME_SSL_CERT
+kubectl -n istio-system create secret tls $ORG-$ENV --key $RUNTIME_SSL_KEY --cert $RUNTIME_SSL_CERT
 ```
 
 
