@@ -378,11 +378,17 @@ data:
 > **NOTE:** We are using SDS/credentialName to provide zero downtime for certificate rotation.
 
 ```
-kubectl -n istio-system delete secret $ORG-$ENV
+kubectl -n istio-system delete secret $ORG-$ENV_GROUP
 
-kubectl -n istio-system create secret tls $ORG-$ENV --key $RUNTIME_SSL_KEY --cert $RUNTIME_SSL_CERT
+kubectl -n istio-system create secret tls $ORG-$ENV_GROUP --key $RUNTIME_SSL_KEY --cert $RUNTIME_SSL_CERT
 ```
 
+[1.2.x and earlier]
+```
+kubectl -n istio-system delete secret $ORG-$ENV-certs
+
+kubectl -n istio-system create secret tls $ORG-$ENV-certs --key $RUNTIME_SSL_KEY --cert $RUNTIME_SSL_CERT
+```
 
 ?. Notice some unique sequence in a .pem file and verify the correct certificate is provided by the server
 ```
