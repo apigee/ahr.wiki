@@ -16,6 +16,13 @@ We are going to:
 1. Define PROJECT variable.
 Click at the Authorize button when asked.
 
+> __NOTE:__  For QwikLabs, you can use the following command and skip the step:
+>
+> ```sh
+> export PROJECT=$(gcloud projects list|grep qwiklabs-gcp|awk '{print $1}')
+> echo $PROJECT
+>
+
 ```sh
 export PROJECT=<your-project-id>
 
@@ -41,15 +48,18 @@ WARNING: For a false feeling of simplicity you might be templed to bind SA to a 
 > https://cloud.google.com/iam/docs/understanding-roles
 >
 > https://cloud.google.com/service-mesh/docs/installation-permissions
-
+>
+> roles/compute.securityAdmin -- create firewall
 
 ```sh
 roles='roles/compute.networkAdmin
+       roles/compute.viewer
+       roles/compute.securityAdmin
        roles/serviceusage.serviceUsageAdmin
        roles/iam.securityAdmin
        roles/container.admin
        roles/resourcemanager.projectIamAdmin
-       
+
        roles/iam.serviceAccountAdmin
        roles/iam.serviceAccountKeyAdmin
        roles/iam.serviceAccountUser
