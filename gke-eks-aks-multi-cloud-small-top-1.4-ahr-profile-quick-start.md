@@ -61,7 +61,6 @@ __NOTE:__ To install GKE/EKS, follow the same sequence of install step and skip 
 
 ## Bastion VM in a default network
 
-
 As a multi-cloud Apigee hybrid provisioning is a long-running process, let's provision a bastion VM. Bastion VM is also useful for troubleshooting, at it would be able to access private network addresses.
 
 We are going to:
