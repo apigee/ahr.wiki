@@ -758,7 +758,7 @@ ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG
 ahr-runtime-ctl apigeectl wait-for-ready -f $RUNTIME_CONFIG
 ```
 
-### Hybrid Region 2: Finish Cassandra Configuration in Region 2
+### Hybrid Region 2: Finalize Cassandra Configuration in Region 2
 
 ?. Output the `nodetool status` command to verify our two-datacenter Cassandra ring wellbeing
 
@@ -961,6 +961,25 @@ Services: 10.168.240.0/20
 Pods: 10.169.0.0/16
     10.169.0.0  10.169.255.255 65,536
 ```
+
+
+### ?. TODO: [ ] Config fragment:
+
+```
+
+#export SUBNET_PODS=$R1_SUBNET_PODS
+#export SUBNET_PODS_CIDR=$R1_SUBNET_PODS_CIDR
+#export SUBNET_SERVICES=$R1_SUBNET_SERVICES
+#export SUBNET_SERVICES_CIDR=$R1_SUBNET_SERVICES_CIDR
+
+
+
+#export SUBNET_PODS=$R2_SUBNET_PODS
+#export SUBNET_PODS_CIDR=$R2_SUBNET_PODS_CIDR
+#export SUBNET_SERVICES=$R2_SUBNET_SERVICES
+#export SUBNET_SERVICES_CIDR=$R2_SUBNET_SERVICES_CIDR
+```
+
 
 
 ## Clone Cluster Template to Explicitly define Secondary Range Names

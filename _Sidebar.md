@@ -17,7 +17,7 @@
 ### Scenarios
   * [GKE Hybrid Small or Large Topology 1.5 | AHR Profile](AHR-Hybrid-Small-or-Large-Topology-1.5-Profile)
   * [GKE Hybrid Small Topology 1.4 | AHR Manual](AHR-Hybrid-Small-topology-1.4)
-  * [GKE Multi-Region Hybrid Small or Large Topology 1.5 | AHR Manual](GKE-Multi-Region-Large-footprint-1.5)
+  * [GKE Multi-Region Topology 1.5 | AHR Manual](GKE-Multi-Region-1.5)
 
 
 
