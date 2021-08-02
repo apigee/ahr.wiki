@@ -879,7 +879,7 @@ cp -R $AHR_HOME/examples-mr-gcp/. $HYBRID_HOME
 
 # Execute install.sh script
 cd $HYBRID_HOME
-time ./install-mc-gcp.sh |& tee mr-gcp-install-`date -u +"%Y-%m-%dT%H:%M:%SZ"`.log
+time ./install-mr-gcp.sh |& tee mr-gcp-install-`date -u +"%Y-%m-%dT%H:%M:%SZ"`.log
 ```
 
 ## GCP Project: Provisioning Google Global HTTP(S) Load Balancer
@@ -1118,6 +1118,28 @@ source $HYBRID_HOME/mr-r2-gke-cluster.env
 kubectl config  use-context $CLUSTER
 ```
 
+?. Define region's NEG name
+
+```sh
+export NEG_NAME=hybrid-neg-$REGION
+```
+
+?. Edit istio operator to add NEG annotation
+
+```sh
+yq merge -i $ASM_CONFIG - <<EOF
+spec:
+  components:
+    ingressGateways:
+      - name: istio-ingressgateway
+        k8s:
+          serviceAnnotations:
+            cloud.google.com/neg: '{"exposed_ports": {"443":{"name": "$NEG_NAME"}}}'
+EOF
+
+istioctl install -f $ASM_CONFIG
+```
+
 ?. Create non-SNI ApigeeRoute
 
 ```sh
@@ -1203,13 +1225,13 @@ kubectl run -it --rm --restart=Never multitool --image=praqma/network-multitool 
 ?. Non-SNI Call a NEG endpoint
 
 ```sh
-curl https://10.116.1.7:8443/ping -k -v -H "Host: 34-149-100-82.nip.io"
+curl https://$GTM_HOST_ALIAS/ping -k -v -H "Host: 34-149-100-82.nip.io"
 ```
 
 ?. Poor man's performance load-testing tool
 
 ```sh
-for i in {1..100}; do  curl https://34-149-100-82.nip.io/ping; done
+for i in {1..100}; do curl https://$GTM_HOST_ALIAS/ping; done
 ```
 
 
