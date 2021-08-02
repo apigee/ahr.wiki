@@ -1,18 +1,25 @@
 
 # GGP Multi-Region Topologies with Auto Mode and Custom Mode Networking
 
+This walkthrough is a 4-in-1:
+
+- Detailed command-line installation of two-region small Hybrid topology with GTM configuration (GXLB);
+- Script-based installation;
+- Large size topology;
+- Custom subnet mode networking.
+
 It is easy to create a multi-region Apigee Hybrid multi-cluster topology using default VPC network provided by a GCP project.
 
 The main choices would be to pick your regions.
 
 There is a number of other decisions you would need to take into account when coming up with final set of installation steps.
 
-This walkthrough assumes:
+The High-level steps of the installation:
 
 - VPC network, provided by GCP default configuration;
-- multi-zone GKE clusers;
+- multi-zone GKE clusters;
 - large footprint: 2 node-pools: apigee-runtime and apigee-data
-- large footprint: 3-node-per-region Cassandara;
+- large footprint: 3-node-per-region Cassandra;
 - Service Accounts with json key files;
 - Usage of config example and template files from ahr main distribution;
 - Usage of `install-profile` for the 1st Hybrid instance and "coarse" component-level commands for the 2nd region;
@@ -148,6 +155,14 @@ echo $PROJECT
 ```
 
 __NOTE:__ You can cd to a project directory and use relative file references, however to keep things CI/CD-friendly, all our file invocations are using full paths, and therefore are current-location independent.
+
+## GCP Project: Enable APIs
+
+?. Enable required APIs
+
+```sh
+ahr-verify-ctl api-enable
+```
 
 ## Create Region 1 cluster config json and GKE cluster
 
@@ -314,14 +329,6 @@ nc -l 0.0.0.0 -p 7001 -v
 # Probe in an opposing direction
 
 nc -v <ip-address-of-nc-listener> 7000
-```
-
-## GCP Project: Enable APIs
-
-?. Enable required APIs
-
-```sh
-ahr-verify-ctl api-enable
 ```
 
 ## Apigee ORG: Create Organization, Environment, and Environment group
@@ -840,16 +847,370 @@ drwx------ 2     4096 Jul 27 17:34 service-accounts
 
 
 ## TODO: Refer to Check Cassandra Replication Section
-##
-# Careful: Roadworks Below!! 
-##
 
 
 
 
+## Script-based installation
+
+Install script expects AHR to be installed and PROJECT variable to be configured.
+
+```sh
+# Configure PROJECT variable [for qwiklabs; edit as appropriate otherwise]
+export PROJECT=$(gcloud projects list|grep qwiklabs-gcp|awk '{print $1}')
+
+# Clone ahr and source ahr environment
+cd ~
+git clone https://github.com/apigee/ahr.git
+
+export AHR_HOME=~/ahr
+export PATH=$AHR_HOME/bin:$PATH
+
+# Install yq binary into a ~/bin directory
+$AHR_HOME/bin/ahr-verify-ctl prereqs-install-yq
+source ~/.profile
+
+# Create a project directory:
+export HYBRID_HOME=~/apigee-hybrid-install
+mkdir -p $HYBRID_HOME
+
+# Prepare config files
+cp -R $AHR_HOME/examples-mr-gcp/. $HYBRID_HOME
+
+# Execute install.sh script
+cd $HYBRID_HOME
+time ./install-mc-gcp.sh |& tee mr-gcp-install-`date -u +"%Y-%m-%dT%H:%M:%SZ"`.log
+```
 
 ## GCP Project: Provisioning Google Global HTTP(S) Load Balancer
 
+Google Load Balancer is a powerful but complex product. Mastering details could be daunting. Versatility of your requirements is one of the reasons why there is no single best implementation scenario. Versatility of G*LB product sets, luckily, allows you to implement any scenario.
+
+In the given scenario assumptions are:
+
+- Google global https external load balancer is used for the benefit of CloudArmour;
+- Native GKE/NEG for better performance;
+- Explicit Load Balancer configuration is used to front multi-region Hybrid topology.
+
+High-level Installation steps:
+
+- Deploy non-SNI Apigee Route os t
+TODO: xxxx
+
+
+__Doc REF:__ <https://cloud.google.com/kubernetes-engine/docs/how-to/standalone-neg#create_a_service>
+
+### Project-level Configurations
+
+?. Source Configuration and make the $R1_CLUSTER active for Region 1
+
+```sh
+source $HYBRID_HOME/source.env
+
+source $HYBRID_HOME/mr-r1-gke-cluster.env
+kubectl config  use-context $CLUSTER
+```
+
+?. Extract cluster node tags. We will need them later
+
+```sh
+export R1_CLUSTER_TAG=$(gcloud compute instances describe "$(kubectl --context $R1_CLUSTER get nodes -o jsonpath='{.items[0].metadata.name}')" --zone $R1_CLUSTER_ZONE  --format="value(tags.items[0])")
+
+export R2_CLUSTER_TAG=$(gcloud compute instances describe "$(kubectl --context $R2_CLUSTER get nodes -o jsonpath='{.items[0].metadata.name}')" --zone $R2_CLUSTER_ZONE  --format="value(tags.items[0])")
+
+export CLUSTER_NETWORK_TAGS=$R1_CLUSTER_TAG,$R2_CLUSTER_TAG
+```
+
+?. Define firewall for Google Health probers
+
+```sh
+gcloud compute firewall-rules create fw-allow-health-check-and-proxy-hybrid \
+  --network=$NETWORK \
+  --action=allow \
+  --direction=ingress \
+  --target-tags=$CLUSTER_NETWORK_TAGS \
+  --source-ranges=130.211.0.0/22,35.191.0.0/16 \
+  --rules=tcp:8443
+```
+
+#### Project-level: Google-Managed Certificate
+
+This operation will take time, up to 60 minutes. Yet we don't need to wait till it finishes. We can continue with the rest of the setup.
+
+?. Provision GTM's VIP:
+
+```sh
+export GTM_VIP=hybrid-vip
+
+gcloud compute addresses create $GTM_VIP \
+  --ip-version=IPV4 \
+  --global
+```
+
+?. We are going to use nip.io proof-of-ownership service for our provisioned certificate.
+
+```sh
+export GTM_IP=$(gcloud compute addresses describe $GTM_VIP --format="get(address)" --global --project "$PROJECT")
+
+echo $GTM_IP
+
+export GTM_HOST_ALIAS=$(echo "$GTM_IP" | tr '.' '-').nip.io
+
+echo "INFO: External IP: Create Google Managed SSL Certificate for FQDN: $GTM_HOST_ALIAS"
+```
+
+?. Add to $GTM_HOST_ALIAS to an $ENV_GROUP
+
+```sh
+HOSTNAMES=$(ahr-runtime-ctl env-group-config $ENV_GROUP|jq '.hostnames' | jq '. + ["'$GTM_HOST_ALIAS'"]'|jq -r '. | join(",")' )
+
+ahr-runtime-ctl env-group-set-hostnames "$ENV_GROUP" "$HOSTNAMES"
+```
+
+?. Provision Google-managed certificate
+
+```sh
+gcloud compute ssl-certificates create apigee-ssl-cert \
+    --domains="$GTM_HOST_ALIAS" --project "$PROJECT"
+```
+
+### Project-level: Health Check and Backend Service provisioning
+
+?. TCP Heath Check configuration
+
+```sh
+gcloud compute health-checks create tcp https-basic-check \
+  --use-serving-port
+```
+
+?. Backend Service configuration
+
+```sh
+gcloud compute backend-services create hybrid-bes \
+  --port-name=https \
+  --protocol HTTPS \
+  --health-checks https-basic-check \
+  --global
+```
+
+?. URL map
+
+```sh
+gcloud compute url-maps create hybrid-web-map \
+  --default-service hybrid-bes
+```
+
+### Project-level: Target Proxy and Forwarding Rule
+
+?. Target https proxy
+
+```sh
+gcloud compute target-https-proxies create hybrid-https-lb-proxy \
+  --ssl-certificates=apigee-ssl-cert \
+  --url-map hybrid-web-map
+```
+
+?. Forwarding Rule
+
+```sh
+gcloud compute forwarding-rules create hybrid-https-forwarding-rule \
+  --address=$GTM_VIP \
+  --global \
+  --target-https-proxy=hybrid-https-lb-proxy \
+  --ports=443
+```
+
+### Region 1: ApigeeRoute for non-SNI Google Load Balancer
+
+?. Define a secret for non-SNI ApigeeRoute
+
+```sh
+export TLS_SECRET=$ORG-$ENV_GROUP
+```
+
+?. Manifest for `apigee-route-non-sni` ApigeeRoute
+
+__Doc REF:__ <https://cloud.google.com/apigee/docs/hybrid/v1.5/enable-non-sni>
+
+```sh
+cat <<EOF > $HYBRID_HOME/apigeeroute-non-sni.yaml
+apiVersion: apigee.cloud.google.com/v1alpha1
+kind: ApigeeRoute
+metadata:
+  name: apigee-route-non-sni
+  namespace: apigee
+spec:
+  enableNonSniClient: true
+  hostnames:
+  - "*"
+  ports:
+  - number: 443
+    protocol: HTTPS
+    tls:
+      credentialName: $TLS_SECRET
+      mode: SIMPLE
+      minProtocolVersion: TLS_AUTO
+  selector:
+    app: istio-ingressgateway
+EOF
+
+
+kubectl apply -f $HYBRID_HOME/apigeeroute-non-sni.yaml
+```
+
+?. Reconfigure virtual host in Region 1 with `.virtualhosts.additionalGateways` array
+
+```sh
+yq merge -i $RUNTIME_CONFIG - <<EOF
+virtualhosts:
+  - name: $ENV_GROUP
+    additionalGateways: ["apigee-route-non-sni"]
+EOF
+
+ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG --settings virtualhosts --env $ENV
+```
+
+### Region 1: Define NEG Configuration in GKE cluster
+
+?. Define region's NEG name
+
+```sh
+export NEG_NAME=hybrid-neg-$REGION
+```
+
+?. Edit istio operator to add NEG annotation
+
+```sh
+yq merge -i $ASM_CONFIG - <<EOF
+spec:
+  components:
+    ingressGateways:
+      - name: istio-ingressgateway
+        k8s:
+          serviceAnnotations:
+            cloud.google.com/neg: '{"exposed_ports": {"443":{"name": "$NEG_NAME"}}}'
+EOF
+
+istioctl install -f $ASM_CONFIG
+```
+
+?. Chose your capacity setting wisely
+
+```sh
+export MAX_RATE_PER_ENDPOINT=100
+```
+
+?. Add region 1 backend to the load balancer
+
+```sh
+gcloud compute backend-services add-backend hybrid-bes --global \
+   --network-endpoint-group $NEG_NAME \
+   --network-endpoint-group-zone $CLUSTER_ZONE \
+   --balancing-mode RATE --max-rate-per-endpoint $MAX_RATE_PER_ENDPOINT
+```
+
+### Region 2: NEG Configuration
+
+?. Switch current env variable config to the region 2
+
+```sh
+source $HYBRID_HOME/mr-r2-gke-cluster.env
+kubectl config  use-context $CLUSTER
+```
+
+?. Create non-SNI ApigeeRoute
+
+```sh
+kubectl apply -f $HYBRID_HOME/apigeeroute-non-sni.yaml
+```
+
+?. Add additionalGateways value to the virtual host $ENV_GROUP
+
+```sh
+yq merge -i $RUNTIME_CONFIG - <<EOF
+virtualhosts:
+  - name: $ENV_GROUP
+    additionalGateways: ["apigee-route-non-sni"]
+EOF
+
+ahr-runtime-ctl apigeectl apply -f $RUNTIME_CONFIG --settings virtualhosts --env $ENV
+```
+
+?. Add region 2 backend to the load balancer
+
+```sh
+gcloud compute backend-services add-backend hybrid-bes --global \
+   --network-endpoint-group $NEG_NAME \
+   --network-endpoint-group-zone $CLUSTER_ZONE \
+   --balancing-mode RATE --max-rate-per-endpoint $MAX_RATE_PER_ENDPOINT
+```
+
+### GTM: Test request
+
+?. After the Certificate is finally provisioned, we can send the test request from anywhere to call our API Proxy
+
+```sh
+curl https://$GTM_HOST_ALIAS/ping
+```
+
+#### Troubleshooting: NEGs
+
+?. Verify svc, svcneg and/or SNEG configuration
+
+```sh
+kubectl get svc istio-ingressgateway -o yaml -n istio-system |less
+
+kubectl get svcneg $NEG_NAME -n istio-system -o yaml |less
+
+kubectl describe service  istio-ingressgateway -n istio-system |less
+
+kubectl get ServiceNetworkEndpointGroup $NEG_NAME -n istio-system -o yaml |less
+```
+
+?. Inspect NEGs directly
+
+```sh
+gcloud compute network-endpoint-groups list
+
+
+gcloud compute network-endpoint-groups list-network-endpoints $NEG_NAME --zone $CLUSTER_ZONE
+```
+
+?. Get neg name and location
+
+```sh
+gcloud compute network-endpoint-groups list
+```
+
+#### Troubleshooting: Health Checks
+
+gcloud compute backend-services describe hybrid-bes --global
+
+?. check the health of the individual endpoints:
+
+```sh
+gcloud compute backend-services get-health hybrid-bes --global
+```
+
+### Troubleshooting: In-cluster Traffic sample commands
+
+?. My favorite D&T container
+
+```sh
+kubectl run -it --rm --restart=Never multitool --image=praqma/network-multitool -- sh
+```
+
+?. Non-SNI Call a NEG endpoint
+
+```sh
+curl https://10.116.1.7:8443/ping -k -v -H "Host: 34-149-100-82.nip.io"
+```
+
+?. Poor man's performance load-testing tool
+
+```sh
+for i in {1..100}; do  curl https://34-149-100-82.nip.io/ping; done
+```
 
 
 
@@ -873,10 +1234,10 @@ drwx------ 2     4096 Jul 27 17:34 service-accounts
 
 
 
-
-
-
-
+## 
+---
+# Careful: Roadworks Below!! 
+##
 
 
 
@@ -965,14 +1326,30 @@ Pods: 10.169.0.0/16
 
 ### ?. TODO: [ ] Config fragment:
 
+
 ```
+>> common
+
+## for default/default, us-central1: 10.128.0.0/20
+#export R1_SUBNET_PODS=$SUBNETWORK-pods
+#export R1_SUBNET_PODS_CIDR=10.129.0.0/16
+#export R1_SUBNET_SERVICES=$SUBNETWORK-services
+#export R1_SUBNET_SERVICES_CIDR=10.128.240.0/20/20
+
+# for default/default, europe-west2: 10.168.0.0/20
+#export R2_SUBNET_PODS=$SUBNETWORK-pods
+#export R2_SUBNET_PODS_CIDR=10.169.0.0/16
+#export R2_SUBNET_SERVICES=$SUBNETWORK-services
+#export R2_SUBNET_SERVICES_CIDR=10.168.240.0/20
+
+> r1
 
 #export SUBNET_PODS=$R1_SUBNET_PODS
 #export SUBNET_PODS_CIDR=$R1_SUBNET_PODS_CIDR
 #export SUBNET_SERVICES=$R1_SUBNET_SERVICES
 #export SUBNET_SERVICES_CIDR=$R1_SUBNET_SERVICES_CIDR
 
-
+r2
 
 #export SUBNET_PODS=$R2_SUBNET_PODS
 #export SUBNET_PODS_CIDR=$R2_SUBNET_PODS_CIDR
