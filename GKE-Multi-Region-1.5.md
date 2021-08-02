@@ -851,36 +851,6 @@ drwx------ 2     4096 Jul 27 17:34 service-accounts
 
 
 
-## Script-based installation
-
-Install script expects AHR to be installed and PROJECT variable to be configured.
-
-```sh
-# Configure PROJECT variable [for qwiklabs; edit as appropriate otherwise]
-export PROJECT=$(gcloud projects list|grep qwiklabs-gcp|awk '{print $1}')
-
-# Clone ahr and source ahr environment
-cd ~
-git clone https://github.com/apigee/ahr.git
-
-export AHR_HOME=~/ahr
-export PATH=$AHR_HOME/bin:$PATH
-
-# Install yq binary into a ~/bin directory
-$AHR_HOME/bin/ahr-verify-ctl prereqs-install-yq
-source ~/.profile
-
-# Create a project directory:
-export HYBRID_HOME=~/apigee-hybrid-install
-mkdir -p $HYBRID_HOME
-
-# Prepare config files
-cp -R $AHR_HOME/examples-mr-gcp/. $HYBRID_HOME
-
-# Execute install.sh script
-cd $HYBRID_HOME
-time ./install-mr-gcp.sh |& tee mr-gcp-install-`date -u +"%Y-%m-%dT%H:%M:%SZ"`.log
-```
 
 ## GCP Project: Provisioning Google Global HTTP(S) Load Balancer
 
@@ -1234,6 +1204,37 @@ curl https://$GTM_HOST_ALIAS/ping -k -v -H "Host: 34-149-100-82.nip.io"
 for i in {1..100}; do curl https://$GTM_HOST_ALIAS/ping; done
 ```
 
+## Script-based installation
+
+Install script expects AHR to be installed and PROJECT variable to be configured.
+
+```sh
+# Configure PROJECT variable [for qwiklabs; edit as appropriate otherwise]
+export PROJECT=$(gcloud projects list|grep qwiklabs-gcp|awk '{print $1}')
+
+# Clone ahr and source ahr environment
+cd ~
+git clone https://github.com/apigee/ahr.git
+
+export AHR_HOME=~/ahr
+export PATH=$AHR_HOME/bin:$PATH
+
+# Install yq binary into a ~/bin directory
+$AHR_HOME/bin/ahr-verify-ctl prereqs-install-yq
+source ~/.profile
+
+# Create a project directory:
+export HYBRID_HOME=~/apigee-hybrid-install
+mkdir -p $HYBRID_HOME
+
+# Prepare config files
+cp -R $AHR_HOME/examples-mr-gcp/. $HYBRID_HOME
+
+# Execute install scripts
+cd $HYBRID_HOME
+time ./install-mr-gcp.sh |& tee mr-gcp-install-`date -u +"%Y-%m-%dT%H:%M:%SZ"`.log
+time ./install-mr-gtm.sh |& tee mr-gtm-install-`date -u +"%Y-%m-%dT%H:%M:%SZ"`.log
+```
 
 
 
