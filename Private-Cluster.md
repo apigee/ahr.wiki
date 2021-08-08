@@ -27,6 +27,9 @@ This is the must enterprise security requirement. There is number of hardening o
 * no external access (via jumpbox) (overrides master authorized networks)
 * network proxies from k8s components to the Internet https://cloud.google.com/solutions/creating-kubernetes-engine-private-clusters-with-net-proxies
 
+In addition:
+* Use PUPI ranges to conserve RFC 1918 address space <https://cloud.google.com/architecture/configuring-privately-used-public-ips-for-GKE>
+[GKE]
 
 
 We will revisit them in turn, but let's start with the first two.
