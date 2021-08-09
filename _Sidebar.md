@@ -2,7 +2,7 @@
   * [Temp: TODO](temp-todo)
   * [Temp: asm](temp-asm)
 
-[AHR: User Guide](ahr-user-guide)
+#### [AHR: User Guide](ahr-user-guide)
   * [Install Profile](ahr-runtime-ctl-install-profile)
   * [Variables REF](ahr-user-guide#variables)
   * [Autocomplete](ahr-user-guide#autocomplete)
@@ -10,7 +10,7 @@
   * [Idioms](ahr-user-guide#idioms)
   * [Templating](ahr-user-guide#templating)
 
-[AHR: SA Keys Management](ahr-sa-keys-management)
+#### [AHR: SA Keys Management](ahr-sa-keys-management)
 ---
 
 [Bastion Host](bastion-host)
