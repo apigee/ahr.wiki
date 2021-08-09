@@ -10,6 +10,7 @@
   * [Idioms](ahr-user-guide#idioms)
   * [Templating](ahr-user-guide#templating)
 
+[AHR: SA Keys Management](ahr-sa-keys-management)
 ---
 
 [Bastion Host](bastion-host)
