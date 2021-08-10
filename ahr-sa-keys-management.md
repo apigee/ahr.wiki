@@ -2,7 +2,7 @@
 
 Service Accounts authentication is controlled via keys. In a vanilla GCP project, default time to expire for a key is a bit less than 8000 years. Practically that means, if your key is leaked and you missed that event, it can be abused for a long time.
 
-An ideal way to configure Service Accounts keys in Hybrid is to use Workload Identities, that doesn't expose the keys as well as rotates them automatically and transparently, <https://cloud.google.com/apigee/docs/hybrid/v1.5/enable-workload-identity>
+An ideal way to configure Service Accounts keys in Hybrid is to use Workload Identity, that binds Kubernetes Service Accounts to Google Service accounts and that doesn't expose Google Service Account keys and secrets at all, <https://cloud.google.com/apigee/docs/hybrid/v1.5/enable-workload-identity>
 
 For non-GKE clusters which do not support Workload Identities, the next best is to rotate keys frequently. 
 
