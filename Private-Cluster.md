@@ -20,6 +20,8 @@ Execution environment(s):
 This is the must enterprise security requirement. There is number of hardening options white setting up your private Kubernetes cluster:
 
 * private cluster, private nodes
+* Private Google access (private.googleapis.com or the restricted.googleapis.com)
+* VPC-SP Perimeter
 * master authorized networks
 * cluster service account with minimal privileges
 * private container repository
