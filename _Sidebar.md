@@ -45,7 +45,7 @@
 
 ---
 ### Deep Dives
-  * [Hybrid Ingress Walkthrough 1.3](Hybrid-Ingress-Walkthrough-1.3)
+  * [Hybrid Ingress Walkthrough 1.5](Hybrid-Ingress-Walkthrough-1.5)
   * [Hybrid CRD Objects Diagram 1.3.2](hybrid-crd-objects-diagram-1.3.2)
   * [List of Components for Air-gapped Deployments](List-of-Components-for-Air-gapped-Deployments)
 
@@ -62,6 +62,7 @@
   * [[images/ico-wip.png|width=30px]] [Private Cluster](Private-Cluster)
   * [[images/ico-new.png|width=30px]] [Performance Testing: distGatling](Performance-Testing--distGatling)
   * [Delete Hybrid Installation](Delete-Hybrid-Installation)
+  * [Hybrid Ingress Walkthrough 1.3](Hybrid-Ingress-Walkthrough-1.3)
 
 ### Ingress and TLS
   * [Hybrid Ingress Self-signed Cert Walkthrough](Hybrid-Ingress-Self-signed-Cert-Walkthrough)
