@@ -341,6 +341,20 @@ select * from kms_qwiklabs_gcp_03_d1330351146a_hybrid.developer;
 
 ## Remove resources
 
+TODO: 
+<remove resources in reverse oreder>
+```
+ahr-runtime-ctl apigeectl delete -f $RUNTIME_CONFIG --all
+
+ahr-sa-ctl delete-sa
+
+
+To remove walkthrough-created objects
+ahr-cluster-ctl delete
+
+gcloud compute addresses delete runtime-ip --region=$REGION
+```
+
 ```
 pushd infra-cluster-az-tf
 terraform destroy
