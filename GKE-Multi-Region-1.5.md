@@ -26,6 +26,8 @@ The High-level steps of the installation:
 
 ## Plan topology and layout
 
+![GKE Multi-Region Topology](images/gke-mr-component-view.png)
+
 The main tasks to create a dual data centre are:
 
 - Plan your cluster, hybrid topology layout, and required infrastructure components;
@@ -52,6 +54,8 @@ Cluster Type: `Multi-Zonal`
 | r2 cluster | mr-r2-gke-cluster.env | europe-west2 a, b, c |  |  |
 
 > **NOTE:** Keep an eye on total core count as well as mem requirements.
+
+![Config Files](images/gke-mr-config-files.png)
 
 ## Environment Configuration Bootstrap
 
@@ -861,6 +865,8 @@ In the given scenario assumptions are:
 - Google global https external load balancer is used for the benefit of CloudArmour;
 - Native GKE/NEG for better performance;
 - Explicit Load Balancer configuration is used to front multi-region Hybrid topology.
+
+![GCP Multi-Region Ingress](images/gke-mr-gxlb-ingress.png)
 
 High-level Installation steps:
 
