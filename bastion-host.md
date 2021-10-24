@@ -19,7 +19,7 @@ Click at the Authorize button when asked.
 > __NOTE:__  For QwikLabs, you can use the following command and skip the step:
 >
 > ```sh
-> export PROJECT=$(gcloud projects list --format='value(PROJECT_ID)'|grep qwiklabs-gcp
+> export PROJECT=$(gcloud projects list --format='value(PROJECT_ID)'|grep qwiklabs-gcp)
 > echo $PROJECT
 >
 
