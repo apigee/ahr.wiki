@@ -13,7 +13,7 @@
 #### [AHR: SA Keys Management](ahr-sa-keys-management)
 ---
 
-[Bastion Host](bastion-host)
+#### [Bastion Host](bastion-host)
 
 ### Scenarios
   * [GKE Hybrid Small or Large Topology 1.6 | AHR Profile](AHR-Hybrid-Small-or-Large-Topology-1.6-Profile)
