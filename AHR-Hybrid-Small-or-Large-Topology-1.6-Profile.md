@@ -9,11 +9,11 @@ Properties of the profiles are summarised in a following table.
 ||small|large|
 |---|---|---|
 ||single-zone cluster; single nodepool; 1 Cassandra node; minimal HA for Components|multi-zone cluster;apigee-runtime and apigee-data nodepools; 3 Cassandra nodes; Production-grade HA for Components|
-|Environment Variables|[hybrid-sz-s-1.5.sh](https://github.com/apigee/ahr/blob/main/examples/hybrid-sz-s-1.5.sh)|[hybrid-mz-l-1.5.sh](https://github.com/apigee/ahr/blob/main/examples/hybrid-mz-l-1.5.sh)|
+|Environment Variables|[hybrid-sz-s-1.6.sh](https://github.com/apigee/ahr/blob/main/examples/hybrid-sz-s-1.6.sh)|[hybrid-mz-l-1.6.sh](https://github.com/apigee/ahr/blob/main/examples/hybrid-mz-l-1.6.sh)|
 |Cluster Template|[cluster-single-zone-one-nodepool-template.json](https://github.com/apigee/ahr/blob/main/templates/cluster-single-zone-one-nodepool-template.json)|[cluster-multi-zone-two-nodepools-template.json](https://github.com/apigee/ahr/blob/main/templates/cluster-multi-zone-two-nodepools-template.json)|
-|Runtime Config|[overrides-small-1.5-template.yaml](https://github.com/apigee/ahr/blob/main/templates/overrides-small-1.5-template.yaml)|[overrides-large-1.5-template.yaml](https://github.com/apigee/ahr/blob/main/templates/overrides-large-1.5-template.yaml)|
+|Runtime Config|[overrides-small-1.6-template.yaml](https://github.com/apigee/ahr/blob/main/templates/overrides-small-1.6-template.yaml)|[overrides-large-1.6-template.yaml](https://github.com/apigee/ahr/blob/main/templates/overrides-large-1.6-template.yaml)|
 
-Istio Operator Template: [istio-operator-1.7-asm-gcp.yaml](https://github.com/apigee/ahr/blob/main/templates/istio-operator-1.7-asm-gcp.yaml)
+Istio Operator Template: [istio-operator-1.9-asm-gcp.yaml](https://github.com/apigee/ahr/blob/main/templates/istio-operator-1.9-asm-gcp.yaml)
 
 ---
 
@@ -39,7 +39,7 @@ export REGION=us-central1
 export ZONE=us-central1-f
 
 # export ASM_VERSION=1.6.11-asm.1
-export ASM_VERSION=1.7.3-asm.6
+export ASM_VERSION=1.9.8-asm.6
 
 ```
 
@@ -66,7 +66,7 @@ This variable is optional. If you don't specify it, the `ahr-runtime-ctl install
 You can if you wish override HYBRID_HOME variable which is a directory where all install artefacts are create. If you don't, the default will be used, which is ~/apigee-hybrid-install
 
 ```
-export HYBRID_VERSION=1.5.1
+export HYBRID_VERSION=1.6.1
 ```
 
 
@@ -114,7 +114,7 @@ source $AHR_HOME/bin/ahr-completion.bash
 
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.5.1.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.6.1.env
 source $HYBRID_ENV
 
 source <(kubectl completion bash)
@@ -135,7 +135,7 @@ export PATH=$APIGEECTL_HOME:$PATH
 ```sh
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.5.1.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.6.1.env
 source $HYBRID_ENV
 $AHR_HOME/proxies/deploy.sh
 ```
@@ -147,7 +147,7 @@ $AHR_HOME/proxies/deploy.sh
 ```sh
 export PROJECT=$(gcloud config get-value project)
 export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.5.1.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.6.1.env
 source $HYBRID_ENV
 ```
 
