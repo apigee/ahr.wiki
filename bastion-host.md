@@ -55,18 +55,20 @@ WARNING: For a false feeling of simplicity you might be templed to bind SA to a 
 roles='roles/compute.networkAdmin
        roles/compute.viewer
        roles/compute.securityAdmin
-       roles/serviceusage.serviceUsageAdmin
        roles/iam.securityAdmin
        roles/container.admin
        roles/resourcemanager.projectIamAdmin
 
+       roles/apigee.admin
+
        roles/iam.serviceAccountAdmin
        roles/iam.serviceAccountKeyAdmin
        roles/iam.serviceAccountUser
-       roles/meshconfig.admin
+       roles/serviceusage.serviceUsageAdmin
+       roles/servicemanagement.admin
        roles/gkehub.admin
-
-       roles/apigee.admin' 
+       roles/meshconfig.admin
+       roles/privateca.admin'
 
 for r in $roles; do
     gcloud projects add-iam-policy-binding $PROJECT \
