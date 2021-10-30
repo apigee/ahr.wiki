@@ -63,7 +63,7 @@ As per [Hybrid release notes](https://cloud.google.com/apigee/docs/release/notes
 
 This variable is optional. If you don't specify it, the `ahr-runtime-ctl install-profile` values will be used.
 
-You can if you wish override HYBRID_HOME variable which is a directory where all install artefacts are create. If you don't, the default will be used, which is ~/apigee-hybrid-install
+As this is not the latest release of Apigee Hybrid, you have to HYBRID_HOME variable which is a directory where all install artefacts are create. If you don't, the default will be used, which is ~/apigee-hybrid-install
 
 ```
 export HYBRID_VERSION=1.5.1
