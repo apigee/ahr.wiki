@@ -9,7 +9,7 @@ Properties of the profiles are summarised in a following table.
 ||small|large|
 |---|---|---|
 ||single-zone cluster; single nodepool; 1 Cassandra node; minimal HA for Components|multi-zone cluster;apigee-runtime and apigee-data nodepools; 3 Cassandra nodes; Production-grade HA for Components|
-|Environment Variables|[hybrid-sz-s-1.6.sh](https://github.com/apigee/ahr/blob/main/examples/hybrid-sz-s-1.6.sh)|[hybrid-mz-l-1.6.sh](https://github.com/apigee/ahr/blob/main/examples/hybrid-mz-l-1.6.sh)|
+|Environment Variables|[hybrid-sz-s-1.7.sh](https://github.com/apigee/ahr/blob/main/examples/hybrid-sz-s-1.7.sh)|[hybrid-mz-l-1.7.shXXX](https://github.com/apigee/ahr/blob/main/examples/hybrid-mz-l-1.7.shXXX)|
 |Cluster Template|[cluster-single-zone-one-nodepool-template.json](https://github.com/apigee/ahr/blob/main/templates/cluster-single-zone-one-nodepool-template.json)|[cluster-multi-zone-two-nodepools-template.json](https://github.com/apigee/ahr/blob/main/templates/cluster-multi-zone-two-nodepools-template.json)|
 |Runtime Config|[overrides-small-1.6-template.yaml](https://github.com/apigee/ahr/blob/main/templates/overrides-small-1.6-template.yaml)|[overrides-large-1.6-template.yaml](https://github.com/apigee/ahr/blob/main/templates/overrides-large-1.6-template.yaml)|
 
