@@ -112,7 +112,14 @@ gcloud compute instances create bastion \
 sudo apt-get update
 sudo apt install -y mc dnsutils git jq kubectl
 sudo apt install -y google-cloud-sdk-gke-gcloud-auth-plugin # gke-gcloud-auth-plugin --version
-# USE_GKE_GCLOUD_AUTH_PLUGIN=true
+```
+
+1. Turn on kubectl plugin called “gke-gcloud-auth-plugin [until v1.25 version]
+
+See for details: https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke
+
+```sh
+echo 'export USE_GKE_GCLOUD_AUTH_PLUGIN=true' >> ~/.bashrc
 ```
 
 1. You might not have bash completion package installed. If that's the case, you will see an error when trying to auto-complete custom completions: `# for: bash: _get_comp_words_by_ref: command not found`
