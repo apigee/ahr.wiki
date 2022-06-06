@@ -2,13 +2,13 @@
 
 TODO:
 
-[ ] clean 1.6 out
+[x] clean 1.6 out
 
-[ ] add gxlb script at the end
+[x] add gxlb script at the end
 
-[ ] check big topology
+[/] check big topology
 
-[ ] update screenshots
+[/] update screenshots
 
 
 
@@ -51,8 +51,7 @@ export PLATFORM=${PLATFORM:-linux}  # linux | osx | win
 export REGION=us-central1
 export ZONE=us-central1-f
 
-# export ASM_VERSION=1.6.11-asm.1
-export ASM_VERSION=1.9.8-asm.6
+export ASM_VERSION=1.12.6-asm.3
 
 ```
 
@@ -79,7 +78,7 @@ This variable is optional. If you don't specify it, the `ahr-runtime-ctl install
 You can if you wish override HYBRID_HOME variable which is a directory where all install artefacts are create. If you don't, the default will be used, which is ~/apigee-hybrid-install
 
 ```
-export HYBRID_VERSION=1.6.1
+export HYBRID_VERSION=1.7.0
 ```
 
 
@@ -101,8 +100,7 @@ Cluster Nodes:
 ![](images/gke-profile-15-small-cluster-nodes.png)
 
 Cluster Workloads:
-![](images/gke-profile-15-small-cluster-workloads.png)
-
+![](images/gke-profile-17-small-cluster-workloads.png)
 
 ### Large topology
 
@@ -110,7 +108,9 @@ Cluster Nodes:
 ![](images/gke-profile-15-large-cluster-nodes.png)
 
 Cluster Workloads:
-![](images/gke-profile-15-large-cluster-workloads.png)
+![](images/gke-profile-17-large-cluster-workloads.png)
+
+TODO:
 
 ## To reset environment in a new session
 ```
@@ -142,35 +142,50 @@ export PATH=$APIGEECTL_HOME:$PATH
 ```
 
 
-
-## To create a proxy
+## To import and deploy a ping proxy
 
 ```sh
-export PROJECT=$(gcloud config get-value project)
-export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.6.1.env
-source $HYBRID_ENV
+source ~/apigee-hybrid-install/source.env
+
 $AHR_HOME/proxies/deploy.sh
 ```
 
 
 ## To execute a test request
 
-1. If in a new session, to repopulate environment variables, execute
-```sh
-export PROJECT=$(gcloud config get-value project)
-export HYBRID_HOME=~/apigee-hybrid-install
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.6.1.env
-source $HYBRID_ENV
-```
-
-2. Run curl
+1. Run curl
 ```sh
 curl --cacert $RUNTIME_SSL_CERT https://$RUNTIME_HOST_ALIAS/ping -v --resolve "$RUNTIME_HOST_ALIAS:443:$RUNTIME_IP" --http1.1
 ```
 
 3. Test Requst Debug snapshot:
 ![](images/gke-profile-15-request-debug.png)
+
+## To configure a GXLB and *.nip.io hostname
+
+```sh
+ahr-verify-ctl prereqs-install-yq
+
+source ~/.profile
+
+$AHR_HOME/bin/apigee-hybrid-gxlb-nip-io.sh
+```
+
+Sample Output:
+
+```sh
+...
+# To Check certificate status:
+kubectl describe managedcertificate apigee-ssl-cert -n istio-system
+
+# To check ingress status:
+kubectl describe ingress gke-ingress -n istio-system
+
+# NOTE: it takes 8-15 minutes to provision a certificate
+
+Test request:
+curl https://12-34-56-789.nip.io/ping
+```
 
 ## To remove hybrid installation
 
