@@ -1,11 +1,11 @@
-# Apigee Hybrid 1.4 at OpenShift 4.7 at GCP
+# Apigee Hybrid 1.7 at OpenShift 4.8 at GCP
 
-[ ] WIP: 0%
+[ ] WIP: 55%
 
 
-## Install OpenShift 4.7 at GCP
+## Install OpenShift 4.8 at GCP
 
-REF: https://docs.openshift.com/container-platform/4.7/installing/installing_gcp/installing-gcp-account.html
+REF: https://docs.openshift.com/container-platform/4.8/installing/installing_gcp/installing-gcp-account.html
 
 
 ## Network Planning
@@ -78,6 +78,8 @@ EOF
 
 ```sh
 export PROJECT=<project-id>
+
+gcloud config set project $PROJECT
 ```
 
 ?. Source environment variables
@@ -263,9 +265,9 @@ REF: https://cloud.redhat.com/openshift/install
 
 ```sh
 cd ~/_downloads
-curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/latest/openshift-install-linux.tar.gz
+curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.8.42/openshift-install-linux.tar.gz
 
-curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/latest/openshift-client-linux.tar.gz
+curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.7.42/openshift-client-linux.tar.gz
 ```
 
 ?. Untar oc, kubectl, and openshift-install utilities to ~/.bin directory
@@ -377,7 +379,14 @@ cd ~/openshift-install
 time openshift-install create cluster --dir .
 ```
 
-Sample Output: 
+> __NOTE:__ If a bastion host is not in the same region as the cluster, the install process will error. You need to edit Load Balancer fronted configuration to enable Global access. Twice. After each LB creation
+>
+> * api server
+> * console
+>
+> WARNING: openshift-install resets the setting at some point after bootstrap removal
+
+Sample Output:
 
 ```sh
 
@@ -420,7 +429,7 @@ source <(kubectl completion bash)
 ```sh
 export OCP_INFRA_ID=$(oc get -o jsonpath='{.status.infrastructureName}{"\n"}' infrastructure cluster)
 
-echo $OCP_INFRA_ID-master
+echo "export OCP_INFRA_ID=$OCP_INFRA_ID"
 ```
 
 ?. Identify IP Address for api server's internal LB
@@ -538,7 +547,23 @@ __NOTE:__ Make sure a correct cluster value is used:
 ?. Another Local Terminal: Download a kubectl config file and set up session KUBECONFIG variable pointing on it
 
 ```sh
-export KUBECONFIG=$PWD/config
+export KUBECONFIG=$PWD/kubeconfig
+```
+ displayed.
+
+## OCP Console
+
+An OCP Console is available as an internal load balancer, configured by OCP cluster for `router-default` service in `openshift-ingress` namespace.
+
+?. For Mac OSX, download and install oc/kubectl binaries:
+
+```sh
+curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.8.42/openshift-client-mac.tar.gz
+```
+
+?. Put them on the path
+```
+export PATH=$PWD:$PATH
 ```
 
 ?. Another Local Terminal: Verify connection setup
@@ -547,11 +572,8 @@ export KUBECONFIG=$PWD/config
 kubectl get nodes
 ```
 
-The list of nodes of your cluster will be displayed.
+The list of nodes of your cluster will be
 
-## OCP Console
-
-An OCP Console is available as an internal load balancer, configured by OCP cluster for `router-default` service in `openshift-ingress` namespace.
 
 ?. Another Local Terminal: In another local terminal window, open port forwarded to a local port.
 
@@ -606,7 +628,7 @@ oc patch schedulers.config.openshift.io cluster --type json \
 
 This command will remove your master's noSchedule taint. This also will add the worker label to the master nodes.
 
-## Intall Apigee Hybrid at OpenShift Cluster
+# Intall Apigee Hybrid at OpenShift Cluster
 
 ?. Clone ahr repository
 
@@ -632,14 +654,13 @@ mkdir -p $HYBRID_HOME
 ?. Define install directory location and install environment file configuration
 
 ```sh
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.4.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.7.0.env
 ```
 
-?. Clone hybrid 1.4 template configuration
+?. Clone hybrid 1.7 template configuration
 
 ```sh
-mkdir -p $HYBRID_HOME
-cp $AHR_HOME/examples/hybrid-sz-s-1.4.sh $HYBRID_ENV
+cp $AHR_HOME/examples/hybrid-sz-s-1.7.sh $HYBRID_ENV
 ```
 
 ?. Source configuration environement variables
@@ -653,6 +674,14 @@ source $HYBRID_ENV
 ```sh
 ahr-verify-ctl api-enable
 ```
+
+
+## gcloud from other cloud or on-premises
+
+If required, install gcloud command
+See https://cloud.google.com/sdk/docs/install for details.
+
+Login into your GCP account.
 
 ### GKE Hub: Cluster membership registration
 
@@ -717,23 +746,35 @@ ahr-cluster-ctl anthos-user-ksa-create
 
 You can now use Anthos UI to control state and status of your OCP cluster.
 
-?. Install cert manager [Apigee hybrid prerequisite]
+### Install cert manager [Apigee hybrid prerequisite]
 
 ```sh
 kubectl apply --validate=false -f $CERT_MANAGER_MANIFEST
 ```
 
-?. Grant anyuid SCC (based on this link) to install ASM.
+?. Check cert-manager pods
 
 ```sh
-oc adm policy add-scc-to-group anyuid system:serviceaccounts:istio-system
+kubectl get pods -n cert-manager
 ```
+
+Sample output:
+
+```sh
+NAME                                       READY   STATUS    RESTARTS   AGE
+cert-manager-86b4798576-w9m6x              1/1     Running   0          34s
+cert-manager-cainjector-85656d565c-lf4gm   1/1     Running   0          34s
+cert-manager-webhook-8665f985d6-pcbnl      1/1     Running   0          33s
+```
+
 
 ### Provision Static IP Address for Istio Ingress Gateway's Load Balancer
 
 Create a regional static IP address we will use for istio ingress gateway configuration.
 
 ```sh
+export REGION=us-central1
+
 gcloud compute addresses create runtime-ip --region $REGION
 ```
 
@@ -746,6 +787,13 @@ sed -i -E "s/^(export RUNTIME_IP=).*/\1$RUNTIME_IP/g" $HYBRID_ENV
 ```
 
 ### Install Istio [a.k.a ASM]
+
+?. Grant anyuid SCC (based on this link) to install ASM.
+
+```sh
+oc adm policy add-scc-to-group anyuid system:serviceaccounts:istio-system
+```
+
 
 ?. Define variables to generate istio-operator.yaml manifest file from provided template
 
@@ -769,16 +817,54 @@ ahr-cluster-ctl template $HYBRID_HOME/istio-operator-ocp-template.yaml > $ASM_CO
 
 The $ASM_CONFIG file now contains the IstioOperator spec we are going to use for ASM installation.
 
-?. Download ASM distribution. It contains istioctl binary. This source syntax will also add istioctl location to the PATH value.
+?. Download ASM CLI binary. This source syntax will also add istioctl location to the PATH value.
 
 ```sh
 source <(ahr-cluster-ctl asm-get $ASM_VERSION)
 ```
 
-?. Install ASM/istio
+?. Install ASM/istio as per https://cloud.google.com/apigee/docs/hybrid/v1.7/install-asm#openshift
 
 ```sh
+      
+ASM_PLATFORM="${ASM_PROFILE#*-}"
+
+KUBECONFIG=~/openshift-install/auth/kubeconfig
+
+# to download asm
+
+curl -LO https://storage.googleapis.com/gke-release/asm/istio-1.12.6-asm.3-linux-amd64.tar.gz
+
+tar xzf istio-1.12.6-asm.3-linux-amd64.tar.gz
+
+cd istio-1.12.6-asm.3
+
+export PATH=$PWD/bin:$PATH
+
+istioctl version
+
+kubectl create namespace istio-system
+
+
 istioctl install -f $ASM_CONFIG
+
+
+# check istiod pods are running with kubectl get pods:
+kubectl get pods -n istio-system
+
+
+# Verify that your install completed:
+kubectl get svc -n istio-system
+
+# Check for LB
+kubectl describe svc -n istio-system istio-ingressgateway
+
+```
+
+### Generate source file
+
+```sh
+ahr-runtime-ctl install-profile small asm-gcp -c gen-source-env
 ```
 
 ### Apigee Organization Provisioning
@@ -792,63 +878,45 @@ source <(ahr-runtime-ctl get-apigeectl $HYBRID_HOME/$APIGEECTL_TARBALL)
 ?. Provisioning Apigee org, env, and env-group
 
 ```sh
+source $HYBRID_ENV
+
 ahr-runtime-ctl install-profile small asm-gcp -c apigee-org
+```
+
+### Known Issue: apigee-runtime waiting for redis readiness
+
+b/229639530
+
+?. Either edit on live system:
+
+```sh
+oc edit scc apigee-apigee-logger
+```sh
+
+Edit section:
+
+```sh
+users:
+- system:serviceaccount:apigee:default
+- system:serviceaccount:apigee:apigee-logger-apigee-telemetry
+```
+
+?. Or execute before runnint apigeectl init in the hybrid files folder :
+
+```sh
+sed -i '/^- system:serviceaccount:{{ .Namespace }}:{{ .Logger.PodServiceAccountName }}/a - system:serviceaccount:{{ .Namespace }}:default' plugins/open-shift/scc.yaml
 ```
 
 ### Apigee Hybrid Runtime Installation
 
-?. Apigee hybrid SCC. Apply the following before proceeding with any apigeectl commands. We need permissions to allow apigee logger containers to access local file system.
+
+?. Define RUNTIME_TEMPLATE
 
 ```sh
-cat <<EOF > $HYBRID_HOME/apigee-scc.yaml 
-# Apigee SCC
-apiVersion: v1
-kind: SecurityContextConstraints
-metadata:
-  name: apigee-scc
-allowedCapabilities:
-- 'IPC_LOCK'
-- 'SYS_RESOURCE'
-priority: 9
-runAsUser:
-  type: RunAsAny
-seLinuxContext:
-  type: RunAsAny
-fsGroup:
-  type: RunAsAny
-users:
-groups:
-  - system:serviceaccounts:apigee
----
-apiVersion: v1
-kind: SecurityContextConstraints
-metadata:
-  name: apigee-system-scc
-priority: 9
-runAsUser:
-  type: MustRunAsRange
-  uidRangeMin: 999
-  uidRangeMax: 999
-seLinuxContext:
-  type: MustRunAs
-supplementalGroups:
-  type: MustRunAs
-  ranges:
-  - min: 998
-    max: 998
-fsGroup:
-  type: MustRunAs
-  ranges:
-  - min: 998
-    max: 998
-users:
-groups:
-  - system:serviceaccounts:apigee-system
-EOF
-```
+export PROFILE_RUNTIME_SIZE=small
+export HYBRID_VERSION_MINOR=$(echo -n "$HYBRID_VERSION"|awk '{sub(/\.[0-9]$/,"");print}')
 
-```sh
-oc create -f $HYBRID_HOME/apigee-scc.yaml
+export RUNTIME_TEMPLATE=$AHR_HOME/templates/overrides-$PROFILE_RUNTIME_SIZE-$HYBRID_VERSION_MINOR-template.yaml
 ```
 
 ?. Make RUNTIME_CONFIG file
@@ -931,10 +999,3 @@ ssh core@<node-ip> -i ~/.ssh/id_openshift
 ```sh
 openshift-install destroy cluster
 ```
-
-## Troubleshooting: Problems
-
-Until 4.8, if `constraints/storage.uniformBucketLevelAccess` is set up in a GCP org, openshift-install will not be able to proceed the setup virtually right after start.
-
-openshift-install in GCP projects: https://bugzilla.redhat.com/show_bug.cgi?id=1936375
-"Error: googleapi: Error 412: Request violates constraint 'constraints/storage.uniformBucketLevelAccess', conditionNotMet
