@@ -1,8 +1,5 @@
 # Apigee Hybrid 1.7 at OpenShift 4.8 at GCP
 
-[ ] WIP: 55%
-
-
 ## Install OpenShift 4.8 at GCP
 
 REF: https://docs.openshift.com/container-platform/4.8/installing/installing_gcp/installing-gcp-account.html
