@@ -36,8 +36,9 @@ export NETWORK_CIDR=10.0.0.0/9
 
 export BASTION_NETWORK=ocp
 #export BASTION_REGION=europe-west1
-#export BASTION_SUBNET=machine-subnet
+#export BASTION_SUBNET=bastion-subnet
 #export BASTION_ZONE=europe-west1-b
+#export BASTION_SUBNET_CIDR=10.0.48.0/20
 export BASTION_REGION=us-central1
 export BASTION_ZONE=us-central1-a
 export BASTION_SUBNET=machine-subnet
@@ -102,6 +103,8 @@ gcloud compute networks subnets create $MACHINE_SUBNET --project=$PROJECT --rang
 gcloud compute networks subnets create $CONTROL_PLANE_SUBNET --project=$PROJECT --range=$CONTROL_PLANE_SUBNET_CIDR --network=$NETWORK --region=$REGION
 
 gcloud compute networks subnets create $COMPUTE_SUBNET --project=$PROJECT --range=$COMPUTE_SUBNET_CIDR --network=$NETWORK --region=$REGION
+
+#gcloud compute networks subnets create $BASTION_SUBNET --project=$PROJECT --range=$BASTION_SUBNET_CIDR --network=$BASTION_NETWORK --region=$BASTION_REGION
 ```
 
 ?. Create Cloud NAT instance
@@ -264,7 +267,7 @@ REF: https://cloud.redhat.com/openshift/install
 cd ~/_downloads
 curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.8.42/openshift-install-linux.tar.gz
 
-curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.7.42/openshift-client-linux.tar.gz
+curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.8.42/openshift-client-linux.tar.gz
 ```
 
 ?. Untar oc, kubectl, and openshift-install utilities to ~/.bin directory
@@ -799,6 +802,7 @@ oc adm policy add-scc-to-group anyuid system:serviceaccounts:istio-system
 export ASM_PROFILE=asm-multicloud
 sed -i -E "s/^(export ASM_PROFILE=).*/\1$ASM_PROFILE/g" $HYBRID_ENV
 export ASM_RELEASE=$(echo "$ASM_VERSION"|awk '{sub(/\.[0-9]+-asm\.[0-9]+/,"");print}')
+```
 
 ?. Make a local copy of the istio operator template in case we need to customise it.
 
@@ -858,13 +862,7 @@ kubectl describe svc -n istio-system istio-ingressgateway
 
 ```
 
-### Generate source file
-
-```sh
-ahr-runtime-ctl install-profile small asm-gcp -c gen-source-env
-```
-
-### Apigee Organization Provisioning
+## Apigee Hybrid Provisioning
 
 ?. Fetch apigectl distribution and setup PATH variable
 
@@ -872,14 +870,19 @@ ahr-runtime-ctl install-profile small asm-gcp -c gen-source-env
 source <(ahr-runtime-ctl get-apigeectl $HYBRID_HOME/$APIGEECTL_TARBALL)
 ```
 
-?. Provisioning Apigee org, env, and env-group
+### Generate source file
+
+```sh
+ahr-runtime-ctl install-profile small asm-gcp -c gen-source-env
+```
+
+### Provisioning Apigee org, env, and env-group
 
 ```sh
 source $HYBRID_ENV
 
 ahr-runtime-ctl install-profile small asm-gcp -c apigee-org
 ```
-
 
 ### Apigee Hybrid Runtime Installation
 
@@ -992,7 +995,7 @@ users:
 - system:serviceaccount:apigee:apigee-logger-apigee-telemetry
 ```
 
-?. Or execute before runnint apigeectl init in the hybrid files folder :
+?. Or execute before running apigeectl init in the hybrid files folder :
 
 ```sh
 sed -i '/^- system:serviceaccount:{{ .Namespace }}:{{ .Logger.PodServiceAccountName }}/a - system:serviceaccount:{{ .Namespace }}:default' plugins/open-shift/scc.yaml
