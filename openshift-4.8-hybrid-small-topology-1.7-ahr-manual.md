@@ -651,7 +651,7 @@ mkdir -p $HYBRID_HOME
 ?. Define install directory location and install environment file configuration
 
 ```sh
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.7.0.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.7.1.env
 ```
 
 ?. Clone hybrid 1.7 template configuration
@@ -880,29 +880,6 @@ source $HYBRID_ENV
 ahr-runtime-ctl install-profile small asm-gcp -c apigee-org
 ```
 
-### Known Issue: apigee-runtime waiting for redis readiness
-
-b/229639530
-
-?. Either edit on live system:
-
-```sh
-oc edit scc apigee-apigee-logger
-```sh
-
-Edit section:
-
-```sh
-users:
-- system:serviceaccount:apigee:default
-- system:serviceaccount:apigee:apigee-logger-apigee-telemetry
-```
-
-?. Or execute before runnint apigeectl init in the hybrid files folder :
-
-```sh
-sed -i '/^- system:serviceaccount:{{ .Namespace }}:{{ .Logger.PodServiceAccountName }}/a - system:serviceaccount:{{ .Namespace }}:default' plugins/open-shift/scc.yaml
-```
 
 ### Apigee Hybrid Runtime Installation
 
@@ -995,4 +972,28 @@ ssh core@<node-ip> -i ~/.ssh/id_openshift
 
 ```sh
 openshift-install destroy cluster
+```
+
+### Known Issue for 1.7.0, fixed in 1.7.1: apigee-runtime waiting for redis readiness
+
+b/229639530
+
+?. Either edit on live system:
+
+```sh
+oc edit scc apigee-apigee-logger
+```sh
+
+Edit section:
+
+```sh
+users:
+- system:serviceaccount:apigee:default
+- system:serviceaccount:apigee:apigee-logger-apigee-telemetry
+```
+
+?. Or execute before runnint apigeectl init in the hybrid files folder :
+
+```sh
+sed -i '/^- system:serviceaccount:{{ .Namespace }}:{{ .Logger.PodServiceAccountName }}/a - system:serviceaccount:{{ .Namespace }}:default' plugins/open-shift/scc.yaml
 ```
