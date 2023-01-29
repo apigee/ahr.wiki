@@ -1,10 +1,10 @@
 # WIP WIP WIP WIP WIP WIP WIP WIP WIP WIP WIP WIP WIP WIP WIP 
 
-# Apigee Hybrid 1.7 at OpenShift 4.8 at GCP
+# Apigee Hybrid 1.8 at OpenShift 4.10 at GCP
 
-## Install OpenShift 4.8 at GCP
+## Install OpenShift 4.10 at GCP
 
-REF: https://docs.openshift.com/container-platform/4.8/installing/installing_gcp/installing-gcp-account.html
+REF: https://docs.openshift.com/container-platform/4.10/installing/installing_gcp/installing-gcp-account.html
 
 
 ## Network Planning
@@ -267,9 +267,9 @@ REF: https://cloud.redhat.com/openshift/install
 
 ```sh
 cd ~/_downloads
-curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.8.42/openshift-install-linux.tar.gz
+curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.10.50/openshift-install-linux.tar.gz
 
-curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.8.42/openshift-client-linux.tar.gz
+curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.10.50/openshift-client-linux.tar.gz
 ```
 
 ?. Untar oc, kubectl, and openshift-install utilities to ~/.bin directory
@@ -560,7 +560,7 @@ An OCP Console is available as an internal load balancer, configured by OCP clus
 ?. For Mac OSX, download and install oc/kubectl binaries:
 
 ```sh
-curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.8.42/openshift-client-mac.tar.gz
+curl -LO https://mirror.openshift.com/pub/openshift-v4/clients/ocp/4.10.50/openshift-client-mac.tar.gz
 ```
 
 ?. Put them on the path
@@ -621,7 +621,7 @@ oc scale --replicas=2 machineset $OCP_INFRA_ID-worker-a -n openshift-machine-api
 ?. Configure master nodes as schedulable
 
 REF: 
-https://docs.openshift.com/container-platform/4.7/nodes/nodes/nodes-nodes-working.html#nodes-nodes-working-master-schedulable_nodes-nodes-working
+https://docs.openshift.com/container-platform/4.10/nodes/nodes/nodes-nodes-working.html#nodes-nodes-working-marking_nodes-nodes-working
 
 ```sh
 oc patch schedulers.config.openshift.io cluster --type json \
@@ -656,16 +656,16 @@ mkdir -p $HYBRID_HOME
 ?. Define install directory location and install environment file configuration
 
 ```sh
-export HYBRID_ENV=$HYBRID_HOME/hybrid-1.7.1.env
+export HYBRID_ENV=$HYBRID_HOME/hybrid-1.8.4.env
 ```
 
 ?. Clone hybrid 1.7 template configuration
 
 ```sh
-cp $AHR_HOME/examples/hybrid-sz-s-1.7.sh $HYBRID_ENV
+cp $AHR_HOME/examples/hybrid-sz-s-1.8.sh $HYBRID_ENV
 ```
 
-?. Source configuration environement variables
+?. Source configuration environment variables
 
 ```sh
 source $HYBRID_ENV
@@ -687,7 +687,7 @@ Login into your GCP account.
 
 ### GKE Hub: Cluster membership registration
 
-?. Configure SCC rule to allow gke-connect container as root [Anthod prerequisite requirement]. Create a manifest file.
+?. Configure SCC rule to allow gke-connect container as root [Anthos prerequisite requirement]. Create a manifest file.
 
 ```sh
 cat <<EOF > $HYBRID_HOME/gke-connect-scc.yaml 
