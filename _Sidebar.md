@@ -16,6 +16,9 @@
 #### [Bastion Host](bastion-host)
 
 ### Scenarios
+  * WIP: [OpenShift 4.10 Hybrid Small Topology 1.8 | AHR Manual](openshift-4.10-hybrid-small-topology-1.8-ahr-manual)
+
+
   * [GKE Hybrid Small or Large Topology 1.7 | AHR Profile](AHR-Hybrid-Small-or-Large-Topology-1.7-Profile)
   * [GKE Hybrid Small or Large Topology 1.6 | AHR Profile](AHR-Hybrid-Small-or-Large-Topology-1.6-Profile)
   * [GKE Hybrid Small or Large Topology 1.5 | AHR Profile](AHR-Hybrid-Small-or-Large-Topology-1.5-Profile)
@@ -26,7 +29,7 @@
 
   * [GKE/EKS And GKE/EKS/AKS Multi-cloud Small Topology 1.4 | AHR Profile Quick Start ](gke-eks-aks-multi-cloud-small-top-1.4-ahr-profile-quick-start)
 
-  * WIP: [OpenShift 4.8 Hybrid Small Topology 1.7 | AHR Manual](openshift-4.8-hybrid-small-topology-1.7-ahr-manual)
+  * [OpenShift 4.8 Hybrid Small Topology 1.7 | AHR Manual](openshift-4.8-hybrid-small-topology-1.7-ahr-manual)
   * [OpenShift 4.7 Hybrid Small Topology 1.4 | AHR Manual](openshift-4.7-hybrid-small-topology-1.4-ahr-manual)
 
   * [EKS Hybrid Small Topology 1.4 | AHR Manual](EKS-Hybrid-Small-topology-1.4-AHR-Manual)
