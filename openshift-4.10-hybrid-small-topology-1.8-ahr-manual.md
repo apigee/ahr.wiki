@@ -771,25 +771,6 @@ cert-manager-cainjector-85656d565c-lf4gm   1/1     Running   0          34s
 cert-manager-webhook-8665f985d6-pcbnl      1/1     Running   0          33s
 ```
 
-
-### Provision Static IP Address for Istio Ingress Gateway's Load Balancer
-
-Create a regional static IP address we will use for istio ingress gateway configuration.
-
-```sh
-export REGION=us-central1
-
-gcloud compute addresses create runtime-ip --region $REGION
-```
-
-?. Fetch the ip address of the runtime-ip address and persist it in the $HYBRID_ENV config file.
-
-```sh
-export RUNTIME_IP=$(gcloud compute addresses describe runtime-ip --region $REGION --format='value(address)')
-
-sed -i -E "s/^(export RUNTIME_IP=).*/\1$RUNTIME_IP/g" $HYBRID_ENV
-```
-
 ## Apigee Hybrid Provisioning
 
 ?. Fetch apigectl distribution and setup PATH variable
