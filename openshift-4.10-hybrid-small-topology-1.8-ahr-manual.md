@@ -692,7 +692,7 @@ Login into your GCP account.
 ```sh
 cat <<EOF > $HYBRID_HOME/gke-connect-scc.yaml 
 # Connect Agent SCC 
-apiVersion: v1
+apiVersion: security.openshift.io/v1
 kind: SecurityContextConstraints
 metadata:
   name: gke-connect-scc
@@ -717,11 +717,13 @@ fsGroup:
     max: 65535
 volumes:
 - secret
+- projected
 readOnlyRootFilesystem: true
 seccompProfiles:
-- docker/default
+- runtime/default
 users:
 groups:
+  # Grants all service accounts in the gke-connect namespace access to this SCC
   - system:serviceaccounts:gke-connect
 EOF
 ```
@@ -786,82 +788,6 @@ gcloud compute addresses create runtime-ip --region $REGION
 export RUNTIME_IP=$(gcloud compute addresses describe runtime-ip --region $REGION --format='value(address)')
 
 sed -i -E "s/^(export RUNTIME_IP=).*/\1$RUNTIME_IP/g" $HYBRID_ENV
-```
-
-### Install Istio [a.k.a ASM]
-
-?. Grant anyuid SCC (based on this link) to install ASM.
-
-```sh
-oc adm policy add-scc-to-group anyuid system:serviceaccounts:istio-system
-```
-
-
-?. Define variables to generate istio-operator.yaml manifest file from provided template
-
-
-```sh
-export ASM_PROFILE=asm-multicloud
-sed -i -E "s/^(export ASM_PROFILE=).*/\1$ASM_PROFILE/g" $HYBRID_ENV
-export ASM_RELEASE=$(echo "$ASM_VERSION"|awk '{sub(/\.[0-9]+-asm\.[0-9]+/,"");print}')
-```
-
-?. Make a local copy of the istio operator template in case we need to customise it.
-
-```sh
-cp $AHR_HOME/templates/istio-operator-$ASM_RELEASE-$ASM_PROFILE.yaml $HYBRID_HOME/istio-operator-ocp-template.yaml
-```
-
-?. Resolve template into a final manifest state.
-
-```sh
-ahr-cluster-ctl template $HYBRID_HOME/istio-operator-ocp-template.yaml > $ASM_CONFIG
-```
-
-The $ASM_CONFIG file now contains the IstioOperator spec we are going to use for ASM installation.
-
-?. Download ASM CLI binary. This source syntax will also add istioctl location to the PATH value.
-
-```sh
-source <(ahr-cluster-ctl asm-get $ASM_VERSION)
-```
-
-?. Install ASM/istio as per https://cloud.google.com/apigee/docs/hybrid/v1.7/install-asm#openshift
-
-```sh
-      
-ASM_PLATFORM="${ASM_PROFILE#*-}"
-
-KUBECONFIG=~/openshift-install/auth/kubeconfig
-
-# to download asm
-
-curl -LO https://storage.googleapis.com/gke-release/asm/istio-1.12.6-asm.3-linux-amd64.tar.gz
-
-tar xzf istio-1.12.6-asm.3-linux-amd64.tar.gz
-
-cd istio-1.12.6-asm.3
-
-export PATH=$PWD/bin:$PATH
-
-istioctl version
-
-kubectl create namespace istio-system
-
-
-istioctl install -f $ASM_CONFIG
-
-
-# check istiod pods are running with kubectl get pods:
-kubectl get pods -n istio-system
-
-
-# Verify that your install completed:
-kubectl get svc -n istio-system
-
-# Check for LB
-kubectl describe svc -n istio-system istio-ingressgateway
-
 ```
 
 ## Apigee Hybrid Provisioning
