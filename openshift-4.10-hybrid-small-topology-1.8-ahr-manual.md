@@ -659,7 +659,7 @@ mkdir -p $HYBRID_HOME
 export HYBRID_ENV=$HYBRID_HOME/hybrid-1.8.4.env
 ```
 
-?. Clone hybrid 1.7 template configuration
+?. Clone hybrid 1.8 template configuration
 
 ```sh
 cp $AHR_HOME/examples/hybrid-sz-s-1.8.sh $HYBRID_ENV
